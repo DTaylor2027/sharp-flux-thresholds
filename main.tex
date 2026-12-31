@@ -1,0 +1,1234 @@
+% Dylan Taylor | Self-contained article | 31 December 2026
+% Compile main.tex with pdfLaTeX until links and citations settle.
+% The figure, proofs and bibliography are inline.
+
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.91in,top=0.91in,bottom=0.92in,headheight=15pt,headsep=19pt,footskip=30pt]{geometry}
+\usepackage{lmodern,amsmath,amssymb,mathtools,booktabs,xcolor,graphicx,fancyhdr,microtype}
+\usepackage{tikz,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage[hypertexnames=false,colorlinks=true,allcolors=teal]{hyperref}
+\definecolor{navy}{HTML}{12384E}
+\definecolor{teal}{HTML}{00756B}
+\definecolor{graytext}{HTML}{526876}
+\definecolor{pale}{HTML}{ECF6F4}
+\definecolor{ink}{HTML}{192F3F}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{teal}\bfseries D. TAYLOR}
+\fancyhead[R]{\sffamily\footnotesize\color{graytext}Sharp flux thresholds at extremal horizons}
+\fancyfoot[L]{\sffamily\footnotesize\color{graytext}Mathematical relativity}
+\fancyfoot[C]{\sffamily\footnotesize\go{contentsN}{Guide}\quad\go{main}{Setting}\quad\go{wholebulk}{Matched data}\quad\go{refs}{References}}
+
+\fancyfoot[R]{\sffamily\footnotesize\color{navy}\thepage}
+\renewcommand{\headrulewidth}{0.25pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.8pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.18}\raggedbottom\color{ink}
+\newcommand{\lead}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{teal}#1}\par\nobreak}
+\newcommand{\topline}[2]{{\sffamily\bfseries\small\color{teal}#1}\par\nobreak{\sffamily\bfseries\LARGE\color{navy}#2\par}\nobreak\vspace{3pt}\nobreak}
+\newcommand{\boxtext}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\CQ}{\mathcal Q}
+\newcommand{\N}{\mathcal N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\tr}{\operatorname{tr}}
+
+\hypersetup{pdftitle={Sharp flux thresholds for cutoff Killing energy at extremal horizons},pdfauthor={Dylan Taylor},pdfsubject={Mathematical relativity},pdfkeywords={Kerr-Newman, dominant energy condition, Killing energy, extremal horizon},bookmarksopen=true,bookmarksnumbered=false}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\newcommand{\hd}[4]{\par\addvspace{13pt}\goodbreak\pdfbookmark[0]{#1}{#2}\label{N:#2}\topline{#3}{#4}}
+\newcommand{\go}[2]{\hyperlink{#1.0}{#2}}
+\newcommand{\V}{\mathcal V}
+\newcommand{\W}{\mathcal W}
+\newcommand{\pstar}{p_{\!*}}
+\newcommand{\ep}{\varepsilon}
+
+\newcommand{\NN}{\mathcal N}\newcommand{\DD}{\mathcal D}
+\newcommand{\Nl}{\mathsf N}\newcommand{\Ql}{\mathsf Q}
+\newcommand{\Sl}{\mathsf S}\newcommand{\Rl}{\mathsf R}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\renewcommand{\thetheorem}{G\arabic{theorem}}
+\newcounter{gsect}
+\renewcommand{\thegsect}{G.\arabic{gsect}}
+\newcommand{\ghead}[3]{\par\addvspace{13pt}\goodbreak\refstepcounter{gsect}\setcounter{equation}{0}%
+\pdfbookmark[0]{G.#1. #3}{#2}\label{N:#2}%
+\topline{\thegsect\quad GENERAL HORIZONS}{#3}}
+\setlength{\emergencystretch}{2em}
+
+\begin{document}
+\thispagestyle{empty}
+\pdfbookmark[0]{Introduction}{intro}
+{\sffamily\footnotesize\bfseries\color{teal} MATHEMATICAL RELATIVITY\hfill PREPRINT v1 \quad / \quad 31 DECEMBER 2026\par}
+\vspace{6pt}
+{\color{navy}\hrule height .55pt}
+\vspace{15pt}
+{\sffamily\bfseries\color{navy}\fontsize{21.5}{25.5}\selectfont\raggedright
+Sharp flux thresholds for cutoff Killing energy\\at extremal horizons\par}
+\vspace{6pt}
+{\sffamily\large\bfseries Dylan Taylor}\quad
+{\sffamily\color{graytext}Independent researcher\hfill
+\href{https://orcid.org/0009-0002-2407-2482}{ORCID 0009-0002-2407-2482}}\par
+\vspace{4pt}
+
+\lead{Abstract}
+
+We study the Killing energy outside a sphere approaching a rotating extremal horizon. Two smooth stationary conserved stresses on the same Kerr--Newman exterior can agree pointwise on both pure radial null contractions and have identical pressure-corrected energy at every cutoff. One energy converges absolutely while the other has distinct positive lower and upper limits. Both stresses obey the strict dominant and strong energy conditions on the open exterior.
+
+For stationary stresses satisfying the dominant energy condition we derive a lower-limit estimate on extremal collars. Its power is sharp for reflection-symmetric collars with maximal coupling at the equator. On extremal Kerr--Newman with $M=1$ the critical power of the outgoing flux is $1-\sqrt{1-4a^2}$ for $0<|a|\le1/2$ and $2$ above half spin. We compare the normal and Carter frame fluxes and characterize the arbitrary pointwise rate bounds that force convergence for every admissible stress. Integrability in a regular ingoing frame suffices for absolute convergence.
+
+\textbf{Keywords.} Extremal horizons, Kerr--Newman, Killing energy, dominant energy condition, stationary matter.
+
+\lead{1\quad Introduction}
+How much of the energy outside a sphere can one recover from radial null measurements? Suppose two stresses have the same contractions along the two radial null directions at every exterior point. Even knowing the same pressure-corrected energy $G$ at every sphere leaves an ambiguity. With $x=r-1$ and $\tau=-\log x$, Theorem~5C realizes both profiles on the same exterior with constants $E_0>c>0$.
+\[
+\begin{aligned}
+ \text{zero profile}\qquad & E(x)=E_0+o(1),\\
+ \text{sine profile}\qquad & E(x)=E_0+c\sin\big(\log(1+\tau)\big)+o(1).
+\end{aligned}
+\]
+These are two members of one family. The first integral converges absolutely. In the second, the lower and upper limits are $E_0-c$ and $E_0+c$. The mixed radial contraction can change, and with it the integrated pressure $p$. The identity $E=G-\ell p$ converts this freedom into a change in convergence.
+
+The examples are smooth on $r>1$. Their Carter components stay bounded near the horizon, yet their stresses fail to be integrable in a regular ingoing norm. Proposition~6 below shows why this qualification is essential. We study nested cutoffs of one stationary configuration at fixed time. No evolution or formation mechanism is assumed.
+
+The change in the sign test is visible at the equator. With $\chi_H=\partial_t+a\partial_\phi/(1+a^2)$,
+\[
+ g(\chi_H,\chi_H)\big|_{\theta=\pi/2}
+ =\frac{(r-1)^2\{a^2(r+1)^2-1\}}{r^2(1+a^2)^2}.
+\]
+
+The transition at $a=1/2$ has a geometric precedent in the light-surface and throat analyses \cite{lee,lee2,amsel}. The related photon-orbit question is treated in the corrected work of Khoo and Ong \cite{khoo}. Our sign estimate concerns the radial integral of the stationary Killing density.
+
+\lead{What the estimates add}
+Two facts motivate the choice of data. First, conservation leaves functional freedom in a stationary stress. Ottewill and Winstanley \cite[Sec.~IV, in particular (4.3)]{ow} exhibit the two currents and undetermined functions for a renormalized stress on Kerr. Second, a light surface can constrain regularity, as in their analysis of a rigidly rotating thermal state \cite{owthermal}. We ask how much freedom survives separate conservation, decay and strict energy inequalities when both pure radial contractions and the entire corrected energy are prescribed. Theorem~5C gives an explicit family for one common choice of these data at each spin.
+
+Positive energies for axisymmetric perturbations \cite{pw,mg,gudapati} and for a transformed massless scalar \cite{cgpw} involve particular field equations or choices of energy. Here $E$ is the charge of the asymptotic time translation on truncated slices. We prove positivity for $G=E+\ell p$ and specify when it transfers to the inner limit of $E$. A negative value at a finite cutoff remains possible.
+
+The radical $\sqrt{1-4a^2}$ also occurs in the horizon weight calculation of Fang, Giorgi and Wan \cite[pp.~6--7, nn.~8--9 and p.~33, (51)]{fgw}. The question here is which powers give an implication for every stationary stress and which smaller powers admit conserved examples. For convergence we also have to account for the duration and height of peaks in the bound.
+
+\hd{Setting and main results}{main}{1.1\quad MAIN RESULTS}{The exterior problem and the sign threshold}
+Fix a four-dimensional extremal Kerr--Newman exterior with $M=1$, $Q^2=1-a^2$, $0<|a|\le1$. Reflect $\phi$ to take $a>0$. Set $x=r-1>0$, $\Sigma=r^2+a^2\cos^2\theta$, $P=r^2+a^2$, and let $\av F=\int_{S^2}F\,\dd\omega$ with $\dd\omega=\sin\theta\,\dd\theta\,\dd\phi$.
+
+\textbf{Admissible stress.} A nonzero symmetric tensor $T$ is stationary with respect to Boyer--Lindquist time, $C^1$ on the open exterior including both axes in regular charts, and separately conserved, $\nabla_i T^{ij}=0$. Its orthonormal components in the frame normal to the $t$ slices decay uniformly as $O(r^{-3-\gamma})$ for some $\gamma>0$. We impose the dominant energy condition (DEC), $T(v,w)\ge0$ for future causal $v,w$. We impose neither axial symmetry nor a horizon extension.
+
+Strict DEC means $T(v,w)>0$ for all nonzero future causal $v,w$. The strong energy condition (SEC) tests $T-\tfrac12(\tr_gT)g$ on timelike vectors. We specify where strict inequalities hold, since several examples vanish on open sets.
+
+In ingoing coordinates $(v,r,\theta,\tilde\phi)$ fix $\mathbf{l}=P\partial_v+a\partial_{\tilde\phi}+x^2\partial_r/2$ and set $H=\av{T(\mathbf{l},\mathbf{l})}$. In Boyer--Lindquist coordinates put $p=\av{\Sigma T^r{}_r}$ and $\ell=(1+a^2)/2$. Define
+\[
+ E(x)=\int_{1+x}^\infty\av{-\Sigma T^t{}_t}\,\dd r,\qquad
+ G_R=\lim_{x\downarrow0}(E(x)+\ell p(x))\in(0,\infty].
+\]
+Section 2 proves that $G=E+\ell p$ is nondecreasing as the cutoff moves inward. All inner limits take $x\downarrow0$ at fixed spin.
+
+\boxtext{\textbf{Theorem 1 (lower limit).} If $H=O(x^{\sigma_c})$, then $\liminf E\ge G_R$. For $a<1/2$ it suffices that $\liminf H/x^{\sigma_c}<\infty$. The exponent is
+\begin{center}
+\begin{minipage}{.46\linewidth}
+\[
+ \sigma_c=\begin{cases}
+ 1-\sqrt{1-4a^2}, &0<a<1/2,\\
+ 1, &a=1/2,\\
+ 2, &1/2<a\le1.
+ \end{cases}
+\]
+\end{minipage}\hfill
+\begin{minipage}{.49\linewidth}\centering
+\begin{tikzpicture}[x=4.75cm,y=.89cm,font=\footnotesize\sffamily]
+\draw[graytext!35] (0,1)--(1,1) (0,2)--(1,2);
+\draw[graytext!70,dashed] (.5,0)--(.5,2);
+\draw[graytext] (0,2.12)--(0,0)--(1.04,0);
+\foreach \y in {1,2} \node[left] at (0,\y) {\y};
+\node[below left] at (0,0){0};
+\node[below] at (.5,0){$1/2$};
+\node[below] at (1,0){1};
+\node[right] at (1.04,0){$a$};
+\node[right,navy] at (.515,1){$(\tfrac12,1)$};
+\node[below right,graytext] at (.515,2){$(\tfrac12,2)$};
+\node[above] at (0,2.05){$\sigma_c$};
+\draw[teal,very thick] plot[domain=0:90,samples=60] ({.5*sin(\x)},{1-cos(\x)});
+\draw[teal,very thick] (.5,2)--(1,2);
+\foreach \x/\y in {.5/1,1/2}\fill[teal] (\x,\y) circle (2pt);
+\foreach \x/\y in {.5/2,0/0}\draw[teal,thick,fill=white] (\x,\y) circle (2pt);
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+At half spin the filled point is the critical value. The open point above it gives the right limit.}
+
+\textbf{Theorem 2 (sharp powers).} For every $0<d<\sigma_c$ there exists a smooth axisymmetric admissible stress, zero at large radius, with $H\asymp x^d$ and $\liminf E=-\infty$, $\limsup E=+\infty$. Here $\asymp$ gives upper and lower bounds by positive constant multiples.
+
+\textbf{Theorem 3 (gaps).} Fix $a\ge1/2$. For every positive $\omega(x)\to\infty$ there exists a smooth axisymmetric admissible stress, zero at large radius, with $\liminf E=-\infty$, $\limsup E=+\infty$, $H\to0$, $H=O(x^{\sigma_c}\omega(x))$ and infinitely many open vacuum gaps accumulating at $x=0$. 
+\par Both examples in Theorems 2 and 3 obey the strong energy condition (SEC). Their azimuthal pressure saturates DEC.
+
+\hd{Convergence and matched data}{contentsN}{1.2\quad CONVERGENCE}{Which conclusions follow from a rate?}
+Let $\tau=-\log x$ and impose $H=O(x^2 f(\tau)^2)$ pointwise on some tail for a finite-valued function $f\ge0$. Let $F(t)$ be the limit of the infima of $f$ on shrinking neighborhoods of $t$, including the point itself. All the following integrals use $\dd\tau$ on a tail.
+
+\textbf{Universal guarantee (Theorem~5B).} Every admissible stress under the bound has a finite positive limit precisely when $\int\min(F,1)<\infty$ and, for $a\ge1/2$, also $\int F^2<\infty$. Convergence is then absolute before spherical averaging. With the additional restriction $G_R<\infty$ the first integral suffices and is necessary at every spin. This criterion allows zeros, isolated spikes and nonmeasurable bounds.
+
+\textbf{Individual data (Proposition~5A and Theorem~5C).} The condition $\int_0^1 H(x)x^{-3}\,\dd x<\infty$ characterizes finite $G_R$. At $H\asymp x^2/(1+\tau)^2$ the latter is finite, yet the two profiles in the introduction share both null contractions and $G$ at every cutoff. The exact construction appears in \go{wholebulk}{Section~4.7}.
+
+\textbf{Proof guide.} \go{gsetup}{Part G} establishes the collar results, with labels G1--G9. \go{gframes}{Section~G.6} compares the two fluxes. \go{bulk}{Section~2} proves exterior positivity independently of the collar argument. \go{belt}{Section~3} constructs the sharp powers and the examples with vacuum gaps. \go{conv}{Section~4} proves the convergence criteria and constructs the matched stresses. \go{regular}{Section~5} treats regular ingoing data. \go{uniform}{Appendix~A} gives uniform shell estimates.
+
+\textbf{Notation.} The dot denotes differentiation in $\tau$, or in a translated depth on one shell. Superscripts $+$ and $-$ on a scalar denote its positive and negative parts. We write $\D$ for the spherical density integral and $\N=\D+p$. The frame will always be specified when both occur. All limits are at fixed spin.
+
+\begingroup
+\renewcommand{\theequation}{\thegsect.\arabic{equation}}
+\clearpage
+\ghead{1}{gsetup}{What the horizon geometry determines}
+\boxtext{\textbf{Convention for Part G.} In Sections~G.1--G.6, $H$ denotes the normal-frame flux, written $H_{\rm n}$ when both frames occur. In the numbered exterior sections $H$ denotes the outgoing measurement of Section~1.1, written $H_{\rm out}$ in the comparison. Both use the same $p$ and $G$ on Kerr--Newman. The $k$ below is a horizon constant, distinct from $a^2\sin^2\theta$ in Section~2.}
+
+In the collar problem only the relative value of the energy is fixed. Theorem~G1 gives a lower bound relative to $G_R$. Theorem~G5 uses the exterior calculation of \go{bulk}{Section~2} to turn it into a strictly positive lower limit. That calculation uses only conservation, DEC and decay. It does not depend on the sign theorem.
+
+\paragraph{Horizon.} On a collar $0<x<x_0$ consider the metric
+\begin{equation}\label{metric}
+ g=-x^2\Nl^2\,\dd t^2+\Ql^2\frac{\dd x^2}{x^2}+\Sl^2\,\dd\theta^2+\Rl^2(\dd\phi+x\varpi\,\dd t)^2 .
+\end{equation}
+The coefficients depend on $(x,\theta)$ and are smooth up to $x=0$. We assume $\Nl,\Ql,\Sl>0$ there, and $\Rl/\sin\theta$ smooth and positive, with the usual regularity at the axes. We work in coordinates rotating with the horizon. We assume the following constant horizon rotation as part of our model, using the notation of near-horizon geometry \cite{klr,kl},
+\[
+ \varpi(0,\theta)=k\ne0 .
+\]
+
+Here $k$ is prescribed. We do not derive enhanced isometries from field equations as in \cite[Thm.~1]{klr}.
+Let $\xi=\partial_t-\Omega\,\partial_\phi$ be the Killing field that defines energy. The number $\Omega$ is the angular velocity of the horizon relative to $\xi$. Suppose $\ell:=\Omega/k>0$. Define
+\begin{equation}\label{kappa}
+ \varkappa(\theta)=|k|\,\frac{\Rl}{\Nl}\Big|_{x=0},\qquad \varkappa_*=\max_\theta\varkappa,\qquad
+ \sigma(\varkappa)=\begin{cases}1-\sqrt{1-\varkappa^2},&0<\varkappa\le1,\\ 2,&\varkappa>1.\end{cases}
+\end{equation}
+If $\varkappa_*<1$, the horizon generator $\partial_t$ is timelike on a collar. If $\varkappa_*>1$, it is spacelike somewhere on every collar. At $\varkappa_*=1$ the values on the horizon do not decide this.
+
+\paragraph{Matter.} Let $T$ be a symmetric $C^1$ tensor on the collar, axes included, with $\mathcal L_{\partial_t}T=0$ and $\nabla_iT^{ij}=0$. We impose the dominant energy condition (DEC), $T(u,v)\ge0$ for future causal $u,v$. We assume no axial symmetry and no extension to the horizon. Use the frame
+\[
+ e_0=\frac{\partial_t-x\varpi\partial_\phi}{x\Nl},\quad e_1=\frac{x\,\partial_x}{\Ql},\quad e_2=\frac{\partial_\theta}{\Sl},\quad e_3=\frac{\partial_\phi}{\Rl},
+ \qquad \dd A=\Nl\Ql\Sl\Rl\,\dd\theta\,\dd\phi ,
+\]
+write $T_{AB}=T(e_A,e_B)$, and put
+\[
+ p=\int T_{11}\,\dd A,\qquad \DD=\int T_{00}\,\dd A,\qquad \NN=\DD+p\ge0,\qquad H=\tfrac14x^2\NN .
+\]
+Up to normalization $H$ is the average of the integrals of $T(n,n)$ over the two radial null directions $n=x(e_0\pm e_1)$. The cutoff energy is
+\[
+ E(x)=E(x_1)+\int_x^{x_1}\!\!\int\bigl(-T^t{}_\xi\bigr)\,\dd A\,\dd x ,\qquad 0<x\le x_1<x_0 .
+\]
+On a collar $E(x_1)$ is a fixed real normalization. On an exterior it is the actual energy outside $x_1$ when the latter is finite.
+
+The same integral conclusions hold under $\mathcal L_{\partial_t+c\partial_\phi}T=0$ for a constant $c$, in particular for $c=-\Omega$. Indeed, average the pullbacks of $T$ under the rotational isometries. The resulting tensor is axisymmetric and stationary, since the time derivative of the average is $-c$ times its azimuthal derivative. Pullback preserves conservation and the future cones. Convexity preserves DEC, and averaging over the compact rotation group preserves $C^1$ regularity even at the axes. The frame is equivariant off the axes. Thus the spherical integrals of $T_{11}$, $T_{00}$, the weighted current and $-T^t{}_\xi$ are unchanged and independent of the coordinate time. So are $H$ and $E$, with $E(x_1)$ fixed. Uniform exterior decay is preserved. If $T$ is nonzero, Lemma~\ref{dec} and continuity imply $T_{00}>0$ on a nonempty open set away from the axes, so its average is nonzero. The existence examples below already have both symmetries.
+
+Write $\tau=-\log x$ and a dot for $\dd/\dd\tau=-x\,\dd/\dd x$. All limits are $x\downarrow0$.
+
+\begin{theorem}[Sign]\label{sign}
+$G=E+\ell p$ has a limit $G_R\in(-\infty,\infty]$. If $H=O(x^{\sigma(\varkappa_*)})$, then
+\[
+ \liminf_{x\downarrow0}E\ge G_R .
+\]
+If $\varkappa_*<1$, it is enough that $\liminf_{x\downarrow0}H/x^{\sigma(\varkappa_*)}<\infty$.
+\end{theorem}
+
+\begin{theorem}[Sharpness]\label{sharp}
+Let the coefficients in \eqref{metric} be even about $\theta=\pi/2$ and put $\varkappa_{\rm e}=\varkappa(\pi/2)$. For every $0<d<\sigma(\varkappa_{\rm e})$ there is a smooth axisymmetric stationary conserved tensor obeying DEC, zero outside a small collar, with
+\[
+ H\asymp x^d,\qquad \liminf_{x\downarrow0}E=-\infty,\qquad \limsup_{x\downarrow0}E=+\infty .
+\]
+\end{theorem}
+Hence $\sigma(\varkappa_*)$ is the exact power on a reflection symmetric horizon whose coupling is largest on the equator.
+
+\begin{theorem}[Convergence]\label{conv}
+Let $\sqrt{\NN}\le F(\tau)$ near the horizon for a measurable $F\ge0$ with $\min(F,1)\in L^1(\dd\tau)$. If $\varkappa_*\ge1$, assume also $F\in L^2(\dd\tau)$. Then $\int|\dot E|\,\dd\tau<\infty$. In particular $E$ has a finite limit.
+\end{theorem}
+
+\begin{theorem}[Exactness]\label{exact}
+Let the coefficients in \eqref{metric} be even about $\theta=\pi/2$ and let $f\ge0$ be continuous. A collar carries smooth axisymmetric stationary conserved tensors obeying DEC and $\sqrt{\NN}\le f(\tau)$ as follows.
+\begin{enumerate}
+\item If $\int^\infty\min(f,1)\,\dd\tau=\infty$, there is one for which $E$ is bounded and has no limit.
+\item If $\int^\infty f^2\,\dd\tau=\infty$ and $\varkappa_{\rm e}\ge1$, there is one with $E\to+\infty$.
+\end{enumerate}
+\end{theorem}
+So on such a horizon the bound $\sqrt\NN\le f$ forces convergence for every stress on every smaller collar exactly when $\min(f,1)\in L^1$ if $\varkappa_*<1$, and exactly when also $f\in L^2$ if $\varkappa_{\rm e}\ge1$.
+
+\paragraph{Kerr--Newman.} For this application take $M=1$, $0<a\le1$, $Q^2=1-a^2$ and $x=r-1$. In corotating coordinates the extremal Kerr--Newman metric has the form \eqref{metric} with
+\begin{equation}\label{KN}
+ \varkappa(\theta)=\frac{2a\sin\theta}{1+a^2\cos^2\theta},\qquad \varkappa_*=\varkappa_{\rm e}=2a,\qquad \ell=\frac{1+a^2}2 .
+\end{equation}
+For Theorem~\ref{kn}, let $T$ be an admissible stress in the sense of \go{main}{Section~1.1} on the entire exterior. In particular, $\nabla_iT^{ij}=0$ and DEC hold throughout $r>1$, and the normal-frame components decay uniformly as $O(r^{-3-\gamma})$ for some $\gamma>0$. Here $H=H_{\rm n}$ is the normal-frame flux and $E(x)$ is the full energy outside $r=1+x$.
+
+\begin{theorem}[Every nonzero spin]\label{kn}
+$G$ does not decrease inward, and $G_R\in(0,\infty]$. The lower limit of $E$ is at least $G_R$ if
+\[
+ \begin{array}{ll}
+ \liminf H/x^{1-\sqrt{1-4a^2}}<\infty &(a<1/2),\\[2pt]
+ H=O(x)&(a=1/2),\\[2pt]
+ H=O(x^2)&(a>1/2).
+ \end{array}
+\]
+For every smaller positive power $d$ there is a stress with $H\asymp x^d$, $\liminf E=-\infty$ and $\limsup E=+\infty$. Under the hypothesis of Theorem \ref{conv} the limit of $E$ is finite and at least $G_R>0$.
+\end{theorem}
+The exponent is one at half spin and two immediately above it. For $2a<1$ the lower endpoint in $p_{\rm wave}$ from the first inequality $|1-p_{\rm wave}|<\sqrt{1-4a^2}$ in \cite[discussion after (51)]{fgw} equals our critical power. Those authors then use a narrower range. Here the endpoint itself gives a lower-limit theorem for stresses.
+
+\paragraph{Relation to exterior results.}
+Energy extraction across a horizon \cite{lasota} and instability in time \cite{aretakis} concern different observables. The constructions of \cite{pw,mg} concern dynamical fields. Here the radial cutoff varies at fixed time. Section~2 proves the vanishing of both integrated Killing currents for the exterior class.
+
+Grumiller and Piso \cite{piso} give explicit viscous fluids on the near-horizon extremal Kerr geometry. Our examples solve the conservation equations for a tensor on a collar of the given metric. No fluid equation of state is assumed.
+
+\paragraph{Local and exterior conclusions.}
+Theorems~\ref{sign}--\ref{exact} concern collars. Their convergence assertions are unchanged by adding a finite constant to $E$. The witnesses of Theorem~\ref{sharp} vanish outside a smaller collar and extend by zero to the whole exterior. The witnesses of Theorem~\ref{exact} are constructed only on a collar. Extending them by radial cutoff would introduce a term involving the derivative of the cutoff into the divergence. Theorem~5B supplies the exterior necessity argument for the outgoing flux of Section~1.1, including envelopes with zeros and spikes.
+
+\ghead{2}{glaws}{Conservation and the energy condition}
+\begin{lemma}\label{dec}
+Let $T$ obey DEC at a point. Then $|T_{AB}|\le T_{00}$ for all $A,B$, and
+\[
+ T_{11}^2+T_{03}^2\le T_{00}^2,\qquad
+ T_{00}-\varkappa|T_{03}|\ge\sqrt{1-\varkappa^2}\,T_{11}\quad(0\le\varkappa\le1).
+\]
+\end{lemma}
+\begin{proof}
+Let $|s|\le1$, $c=\sqrt{1-s^2}$ and $n_\pm=e_0\pm c\,e_1+s\,e_3$, which are null. The numbers $T(n_+,n_-)$ and $\frac12[T(n_+,n_+)+T(n_-,n_-)]$ are nonnegative and equal $T_{00}+2sT_{03}\mp c^2T_{11}+s^2T_{33}$. Also $T_{00}-T_{33}=T(e_0+e_3,e_0-e_3)\ge0$. Hence $(1+s^2)T_{00}+2sT_{03}\mp(1-s^2)T_{11}\ge0$. Divide by $1+s^2$. Since $\bigl(2s/(1+s^2),(1-s^2)/(1+s^2)\bigr)$ runs over the half circle, this is both displayed inequalities. For the entries, let $i,j\ge1$. The pairings $T(e_0\pm e_i,e_0\pm e_j)$ add up to $2(T_{00}+T_{ij})$ and the pairings $T(e_0\pm e_i,e_0\mp e_j)$ to $2(T_{00}-T_{ij})$, so $|T_{ij}|\le T_{00}$. The pairings $T(e_0,e_0\pm e_i)$ give $|T_{0i}|\le T_{00}$.
+\end{proof}
+
+\begin{lemma}\label{laws}
+As $x\downarrow0$, with constants that depend only on the background and on $\ell$,
+\[
+ \dot p=\NN+k\int\frac{\Rl}{\Nl}T_{03}\,\dd A+O(x\DD),\quad
+ \dot E=-\Omega\int\frac{\Rl}{\Nl}T_{03}\,\dd A+O(x\DD),\quad
+ \dot G=\ell\NN+O(x\DD).
+\]
+\end{lemma}
+\begin{proof}
+Here $\sqrt{-g}=\Nl\Ql\Sl\Rl$ and conservation reads $\partial_i(\sqrt{-g}\,T^i{}_x)=\frac12\sqrt{-g}\,T^{ij}\partial_xg_{ij}$. Integrate over the sphere. The $t$ and $\phi$ derivatives drop out by stationarity and periodicity. On a closed shell $T_{00}=T(e_0,e_0)$ is bounded, because $e_0$ is smooth across the axes. So $\sqrt{-g}\,T^\theta{}_x=(\Nl\Ql^2\Rl/x)\,T_{12}$ is $O(\sin\theta)$ by Lemma \ref{dec} and vanishes at the poles. Since $T^x{}_x=T_{11}$, the left side is $\dd p/\dd x$. Differentiating the coframe $x\Nl\dd t$, $\Ql\dd x/x$, $\Sl\dd\theta$, $\Rl(\dd\phi+x\varpi\dd t)$ in $x$ gives
+\begin{align*}
+ \tfrac12T^{ij}\partial_xg_{ij}={}&-\frac1x\Bigl(T_{00}+T_{11}+\frac{\Rl\,\varpi}{\Nl}T_{03}\Bigr)
+ -T_{00}\,\partial_x\log\Nl+T_{11}\,\partial_x\log\Ql\\
+ &+T_{22}\,\partial_x\log\Sl+T_{33}\,\partial_x\log\Rl-\frac{\Rl\,\partial_x\varpi}{\Nl}T_{03}.
+\end{align*}
+The terms without $1/x$ are $O(T_{00})$ by Lemma \ref{dec}, since $\partial_x\log\Rl=\partial_x\log(\Rl/\sin\theta)$ is bounded, and $\varpi=k+O(x)$. Multiply by $-x$ to obtain the first law. Next, $\dd t(e_A)=\delta_{A0}/(x\Nl)$ and $\xi=x\Nl e_0+\Rl(x\varpi-\Omega)e_3$, so
+\[
+ -T^t{}_\xi=\frac{T(e_0,\xi)}{x\Nl}=T_{00}+\Bigl(\varpi-\frac\Omega x\Bigr)\frac{\Rl}{\Nl}T_{03}.
+\]
+Multiply by $x$ and integrate to obtain the second law. The third is the sum of the second and $\ell$ times the first, since $\ell k=\Omega$.
+\end{proof}
+The energy and the pressure see the same integral of the current, so $E+\ell p$ is simpler than either. By Lemma \ref{dec}, $|\int(\Rl/\Nl)T_{03}\dd A|\,|k|\le(\varkappa_*+Cx)\int|T_{03}|\,\dd A$.
+
+\ghead{3}{gsign}{The sign threshold at every coupling}
+By Lemma \ref{dec}, $T_{03}^2\le T_{00}^2-T_{11}^2\le2T_{00}(T_{00}+T_{11})$. Lemma \ref{laws} and Cauchy--Schwarz give, near the horizon,
+\begin{equation}\label{abs}
+ |\dot p|+|\dot E|\le C\bigl(\NN+\sqrt{\DD\NN}+x\DD\bigr).
+\end{equation}
+\begin{proof}[Proof of Theorem \ref{sign}]
+Take $x$ small throughout and let $C$, $C_1$ depend only on the background and $\ell$.
+
+\emph{A monotone quantity.} Put $q=\sqrt{1+p^2}-p>0$. Since $-p\le q$, we have $\DD=\NN-p\le\NN+q$. Also $|\dot q|\le2|\dot p|$, and $\sqrt{\DD\NN}$ is at most a small multiple of $\DD$ plus a large multiple of $\NN$. So \eqref{abs} gives $\dot q\le\frac12q+C_1\NN$, that is
+\begin{equation}\label{xq}
+ \frac{\dd}{\dd\tau}(xq)\le-\tfrac12xq+C_1x\NN .
+\end{equation}
+The third law gives $\dot G\ge\ell\NN-Cx(\NN+q)$. With $\widetilde G=G-2Cxq$ the terms in $q$ cancel, and
+\begin{equation}\label{mono}
+ \frac{\dd\widetilde G}{\dd\tau}\ge\bigl(\ell-Cx-2CC_1x\bigr)\NN\ge\tfrac12\ell\,\NN .
+\end{equation}
+
+\emph{The limit of $G$.} By \eqref{mono}, $\widetilde G$ has a limit in $(-\infty,\infty]$. If it is infinite, then $G\ge\widetilde G\to\infty$. If it is finite, $\NN$ is integrable, so $xq\to0$ by \eqref{xq}, and $G$ has the same limit. In this case the sign needs no hypothesis on $H$. Indeed, where $p>0$ we have $\DD\le\NN$ and $\NN\ge2p$, and by \eqref{abs} $|\dot p|$ is at most a multiple of $\NN$. So $p^+=\max(p,0)$ is integrable and has finite variation. Hence $p^+\to0$ and $\liminf E\ge G_R$.
+
+\emph{Infinite limit, $\varkappa_*>1$.} If $p^+$ is bounded, then $E=G-\ell p\to\infty$. This is the case here, since $p^+\le\NN/2=2H/x^2$.
+
+\emph{Infinite limit, $\varkappa_*\le1$.} Write $\varkappa=\varkappa_*$ and $\lambda=1+\sqrt{1-\varkappa^2}=2-\sigma(\varkappa)<2$. Consider points where $p>0$. By Lemma \ref{dec} the integral $\int(T_{00}-\varkappa|T_{03}|)\,\dd A$ is at least $\sqrt{1-\varkappa^2}\,p$ and at least $(1-\varkappa)\DD$. If $\varkappa<1$, a convex combination of these bounds with weight $Cx/(1-\varkappa)$ on the second absorbs the error in the first law:
+\begin{equation}\label{pos}
+ \dot p\ \ge\ p+\int(T_{00}-\varkappa|T_{03}|)\,\dd A-Cx\DD\ \ge\ (\lambda-C'x)\,p .
+\end{equation}
+If $p\le0$ on a collar we are done. Otherwise $p$ stays positive from some point on, and $x^\lambda e^{-C'x}p$ does not decrease inward. Since $x^\lambda p\le\frac12x^\lambda\NN=2H/x^{\sigma(\varkappa)}$ is bounded along a sequence, $x^\lambda p$ tends to a finite positive limit. If $\varkappa=1$, the bound $H=O(x)$ makes $x\DD\le x\NN=4H/x$ bounded, so the first inequality in \eqref{pos} gives $\dot p\ge p-C_0$. If $p\le C_0$ near the horizon we are done. Otherwise $x(p-C_0)$ is eventually positive, does not decrease inward and is at most $2H/x$. So $x^\lambda p$ has a finite positive limit again.
+
+In both cases $\int^\tau p\,\dd s\sim p(\tau)/\lambda$. From $\dot G\ge2(\ell-Cx)p$ we get $\liminf G/(\ell p)\ge2/\lambda>1$. So $E=G-\ell p\to+\infty$.
+\end{proof}
+The proof shows more. If $\varkappa_*<1$ and $\liminf E<G_R$, then $H/x^{\sigma(\varkappa_*)}\to\infty$ as a full limit.
+
+\ghead{4}{gsharp}{Sharp powers on a symmetric collar}\label{sharpsec}
+The examples in Sections~G.4 and~G.5 are independent of $t,\phi$, and their only nonzero entries are
+\[
+ \rho=T_{00},\quad A=T_{11},\quad B=T_{22},\quad C=T_{33},\quad j=T_{03}.
+\]
+The $t$ and $\phi$ components of conservation then hold. Write $\mathsf n,\mathsf q,\mathsf s,\mathsf r$ for the logarithms of $\Nl,\Ql,\Sl,\Rl$, with subscripts for derivatives, and put $\beta=\Rl\,\partial_x(x\varpi)/\Nl$. The formula in the proof of Lemma \ref{laws} and its analog for $\partial_\theta$ give the other two components:
+\begin{align}
+ \dot A&=\rho+A+\beta j+x\bigl[(\rho+A)\mathsf n_x+(A-B)\mathsf s_x+(A-C)\mathsf r_x\bigr],\label{rad}\\
+ \partial_\theta B&=-(\rho+B)\mathsf n_\theta+(A-B)\mathsf q_\theta+(C-B)\mathsf r_\theta-(\Rl\,\partial_\theta\varpi/\Nl)\,j .\label{pol}
+\end{align}
+At $x=0$ on the equator $|\beta|=\varkappa_{\rm e}>0$.
+
+\emph{The belt.} For small $\delta$ let $w(\theta)=\exp[-1/(1-(\theta-\pi/2)^2/\delta^2)]$ on $|\theta-\pi/2|<\delta$ and $w=0$ elsewhere. The coefficients in \eqref{pol} are angular derivatives of even functions, hence odd. If $\rho,A,C,j$ are even and bounded by $Kw$, solve \eqref{pol} from $B=0$ at one edge. The solution is even, so it vanishes at the other edge. Since $w$ decreases away from the equator, integration from the nearer edge gives $|B|\le CK\delta w$. Flatness at the edges passes from the source to $B$. This is where reflection symmetry enters.
+
+\emph{The energy condition.} If $\rho+C>2|j|$, a boost along $e_3$ removes $j$ and lowers both $\rho$ and $C$ by
+\begin{equation}\label{boost}
+ \Delta=\tfrac12\bigl[\rho+C-\sqrt{(\rho+C)^2-4j^2}\,\bigr]\le\frac{2j^2}{\rho+C}.
+\end{equation}
+DEC holds if and only if $\rho-\Delta\ge\max(|A|,|B|,|C-\Delta|)$. If $C=\rho$ this reads $\max(A^2,B^2)+j^2\le\rho^2$.
+
+\begin{proof}[Proof of Theorem \ref{sharp}]
+Put $\lambda=2-d$ and $\varkappa=\varkappa_{\rm e}$.
+
+\emph{Two growth rates.} The function $m(R)=1+R-\varkappa\sqrt{R^2-1}$ on $R>1$ has infimum $1+\sqrt{1-\varkappa^2}=2-\sigma(\varkappa)$ if $\varkappa\le1$ and $-\infty$ if $\varkappa>1$. As $\lambda>2-\sigma(\varkappa)$, there are $R_0>1$ and $h_\pm$ with
+\begin{equation}\label{hh}
+ \max(0,m(R_0))<h_-<\lambda<2<1+R_0<h_+<1+R_0+\varkappa\sqrt{R_0^2-1}.
+\end{equation}
+Then $|h-1-R_0|\le(1-\eta)\varkappa\sqrt{R_0^2-1}$ for all $h\in[h_-,h_+]$ and some $0<\eta<1$. Let $v(\tau)$ be smooth and periodic with mean $\lambda$ and values in $(h_-,h_+)$, and let it exceed $1+R_0$ somewhere. Replace $v(\tau)$ by $v(\epsilon\tau)$ with $\epsilon$ so small that $h:=v+\dot v/v$ also has values in $[h_-,h_+]$. Put
+\[
+ I=\exp\int_0^\tau v,\qquad z=\dot I=vI .
+\]
+Then $\dot z=hz$. Since $v-\lambda$ has a bounded primitive, $I\asymp e^{\lambda\tau}$.
+
+\emph{The tensor.} Shift $\tau$ so that $\tau=0$ is $x=x_c$, with $x_c$ small. Let $\chi$ be a smooth nondecreasing step, $0$ for $\tau\le0$ and $1$ for $\tau\ge1$. Set
+\[
+ A=wz\chi,\qquad \rho=C=wz(R_0\chi+\dot\chi).
+\]
+Equation \eqref{rad} is algebraic in $j$. The terms with $\dot\chi$ cancel in $\dot A-\rho-A=(h-1-R_0)A$. Thus
+\begin{equation}\label{j}
+ |j|\le\frac{|h-1-R_0|}{\varkappa}A+C'(x+\delta)\rho+C'x|B| .
+\end{equation}
+Insert $j$ in \eqref{pol}, which stays linear with odd coefficients. So $|B|\le C'\delta\rho$. The tensor is smooth because $w$ and $\chi$ are flat where they vanish.
+
+\emph{DEC.} By \eqref{j} and $\rho\ge R_0A$,
+\[
+ A^2+j^2\le\bigl[1+(1-\eta)^2(R_0^2-1)\bigr]\frac{\rho^2}{R_0^2}+C'(x_c+\delta)\rho^2 ,
+\]
+where the coefficient of $\rho^2$ in the first term is $1-2c$ with
+\[
+ c=\frac{\bigl[1-(1-\eta)^2\bigr](R_0^2-1)}{2R_0^2}>0.
+\]
+Choose $x_c$ and $\delta$ so small that $C'(x_c+\delta)\le c$ and $(C'\delta)^2\le c/2$, increasing $C'$ first to cover the bound on $B$. Then $A^2+j^2\le(1-c)\rho^2$ and $B^2\le c\rho^2/2$. Consequently
+\[
+ \max(A^2,B^2)+j^2\le A^2+j^2+B^2\le(1-c/2)\rho^2.
+\]
+This proves DEC throughout the transition, including points where $A=0$.
+
+\emph{Energy.} For $\tau\ge1$ we have $p=z(W+O(x))$ with a constant $W>0$, and $\NN=(1+R_0)p$. As $v$ lies between positive constants, $z\asymp I\asymp x^{-\lambda}$, so $H\asymp x^{2-\lambda}=x^d$. The third law gives $\dot G=\ell(1+R_0)W(1+O(x))\,\dot I$. Since $I\to\infty$, this implies $G=\ell(1+R_0)W(1+o(1))\,I$, and therefore
+\begin{equation}\label{osc}
+ E=G-\ell p=\ell W I\,\bigl[1+R_0-v+o(1)\bigr].
+\end{equation}
+In each period $v$ takes a value above $1+R_0$ and the value $\lambda<1+R_0$. As $I\to\infty$, both limits follow.
+\end{proof}
+
+\ghead{5}{gconv}{Convergence and its converse on a collar}
+\begin{proof}[Proof of Theorem \ref{conv}]
+Since $\DD\le\NN+|p|$, \eqref{abs} gives with another constant
+\begin{equation}\label{lin}
+ |\dot p|+|\dot E|\le C\,(\NN+\sqrt\NN+x)(1+|p|).
+\end{equation}
+Write $b=\min(F,1)$. Then $\sqrt\NN\le b+\NN$, because $b=1$ where $F>1$.
+
+\emph{If $\int\NN\,\dd\tau<\infty$.} Then $g=\NN+\sqrt\NN+x$ is integrable. The derivative of $\log(1+p^2)$ is at most $3Cg$ by \eqref{lin}, so $p$ is bounded. By \eqref{lin}, $\dot E$ is integrable. This covers $F\in L^2$.
+
+\emph{If $\varkappa_*<1$.} Then $\int b<\infty$ forces $\NN\to0$ along a sequence. By \eqref{pos}, a positive value of $p$ close to the horizon would give $\NN\ge2p\to\infty$. So $p\le0$ on a collar. Put $P_-=-p$ there. Then $\DD=\NN+P_-$, and the first law gives $\dot P_-\le-\NN+(\varkappa_*+Cx)\DD\le P_--c\DD$ with $c=(1-\varkappa_*)/2$. We claim that
+\begin{equation}\label{gron}
+ \dot P_-\le C(b+x)(1+P_-).
+\end{equation}
+Where $F\le1$ we have $\NN\le b^2\le b$, and \eqref{gron} is \eqref{lin}. Where $F>1$ we have $b=1$, and \eqref{gron} follows from $\dot P_-\le P_-$. By Gr\"onwall, $P_-\le\bar P$ for a constant $\bar P$. Consequently
+\[
+ c\,\NN\le(c+\bar P)\,b+C(b+x)(1+\bar P)-\dot P_- .
+\]
+Indeed, where $F\le1$ use $\NN\le b$ and \eqref{gron}. Where $F>1$ use $c\NN\le c\DD\le P_--\dot P_-\le\bar P b-\dot P_-$. Integration gives $\int\NN\,\dd\tau<\infty$, and the first case applies.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{exact}]
+\emph{Part 1. The tensor.} A partition of unity gives a smooth $v$ with $0\le v\le\min(f,1)$, $\int^\infty v\,\dd\tau=\infty$ and support in $x<x_c$. Put $V=\int v\,\dd\tau$, $\psi=v/(1+V)$ and $\Phi=\log(1+V)$. Then $\dot\Phi=\psi\le v$ and $\Phi\to\infty$, while $\int\psi^2\le\int v/(1+V)^2\le1$. For small $\varepsilon>0$ prescribe
+\[
+ C=\tfrac12w,\qquad \rho=-A+\varepsilon\psi^2w,\qquad \beta j=\varepsilon\bigl[\psi\cos\Phi-\psi^2(1+x\mathsf n_x)\bigr]w .
+\]
+So the null density $\rho+A$ and the current are given, and only $A$ and $B$ are unknown. Equations \eqref{rad} and \eqref{pol} become
+\begin{equation}\label{free}
+\begin{aligned}
+ \dot A&=\varepsilon\psi\cos\Phi\,w+x\bigl[(A-B)\mathsf s_x+(A-C)\mathsf r_x\bigr],\\
+ \partial_\theta B&=-(\mathsf n_\theta+\mathsf q_\theta+\mathsf r_\theta)B+(\mathsf n_\theta+\mathsf q_\theta)A+gw ,
+\end{aligned}
+\end{equation}
+where $g$ is odd about the equator and bounded uniformly in $\varepsilon\le1$.
+
+\emph{Solution.} Since $\varepsilon\psi\cos\Phi$ is the derivative of $\varepsilon\sin\Phi$, we look for
+\[
+ A=(-1+\varepsilon\sin\Phi)w+\int_{\tau_c}^\tau x\bigl[(A-B)\mathsf s_x+(A-C)\mathsf r_x\bigr]\dd\tau ,\qquad \tau_c=-\log x_c .
+\]
+If $A$ is even with $|A|\le3w$, solve the second equation from $B=0$ at one edge. As in Section \ref{sharpsec}, $B$ is even and $|B|\le C'\delta w$. The factor $x$ makes the right side a contraction in the supremum norm if $x_c$ is small. It maps the closed set of even continuous $A$ with $|A-(-1+\varepsilon\sin\Phi)w|\le\frac18w$ into itself. So there is a solution in this set, with $|B|\le\frac18w$. The integral converges as $x\downarrow0$. The solution is smooth. An integrating factor removes $A$ from the right side of the first equation, and there $B$ remains, whose $\theta$ derivative is as smooth as $A$ and $B$. So if $A$ and $B$ are $C^n$, both derivatives of $A$ are $C^n$, and $A$ and $B$ are $C^{n+1}$.
+
+\emph{DEC.} We have $\rho\ge\frac34w$, $\rho+C\ge w$, $|B|\le\frac18w$, and $|j|\le C_1\varepsilon\psi w$ with $C_1$ independent of $\varepsilon$. By \eqref{boost}, $\Delta\le2C_1^2\varepsilon^2\psi^2w$, which is small compared with $w$. The only tight inequality is
+\[
+ \rho-\Delta+A=\varepsilon\psi^2w-\Delta\ge\varepsilon\,(1-2C_1^2\varepsilon)\,\psi^2w\ge0\qquad\text{for small }\varepsilon .
+\]
+
+\emph{Energy.} Here $\NN=\varepsilon\psi^2\int w\,\dd A\le f^2$ for small $\varepsilon$, $\DD$ is bounded and $\int\NN\,\dd\tau<\infty$. So $G$ has a finite limit. The pressure is $p=p_\infty+\varepsilon W\sin\Phi+o(1)$ with $W>0$. Thus $E=G-\ell p$ is bounded and has the two limits $G_R-\ell p_\infty\pm\ell\varepsilon W$ along subsequences.
+
+\emph{Part 2. The tensor.} Keep the fixed belt $w$. Let $w_x$ be the function of Section \ref{sharpsec} with half-width $\sqrt x$, and write $y=\theta-\pi/2$. There is a smooth $v\ge0$ with $v\le f^2$, $\int^\infty v\,\dd\tau=\infty$, support in $x<x_s$, and $\int\sqrt x\,v\,\dd\tau$ as small as we like. To find it, let $m_n$ be the integral of $f^2$ over $n<\tau<n+1$. On this interval take $v$ smooth with compact support, $0\le v\le f^2$ and integral between $\frac12\min(m_n,1)$ and $\min(m_n,1)$. Since $\sum m_n=\infty$, also $\sum\min(m_n,1)=\infty$. As $\sqrt x=e^{-\tau/2}$, the integral of $\sqrt x\,v$ converges, and a late start makes it small. For constants $c_0$, $M$ prescribe
+\[
+ \nu=c_0\,x^{-1/2}\,v\,w_x,\qquad \rho=C=-A+\nu,\qquad \beta j=-(1-Mx)\,\nu .
+\]
+Since $\int w_x\,\dd A\asymp\sqrt x$, $\NN=\int\nu\,\dd A$ lies between two multiples of $v$, and $\NN\le v$ for small $c_0$.
+
+\emph{Current.} By reflection symmetry $|\beta|\ge\varkappa_{\rm e}-C_2(x+y^2)\ge1-2C_2x$ on the support of $\nu$. This is why the belt must shrink. For $M=c+2C_2$ and small $x$ it follows that $|j|\le(1-cx)\nu$, because $1-(c+2C_2)x\le(1-cx)(1-2C_2x)$.
+
+\emph{The polar equation.} Equation \eqref{pol} is linear, so $B=B_A+B_\nu$, where both parts vanish at the edges of the belt and, with $\mathsf m=\mathsf n+\mathsf q+\mathsf r$,
+\begin{align*}
+ \partial_\theta B_A&=-\mathsf m_\theta B_A+(\mathsf n_\theta+\mathsf q_\theta-\mathsf r_\theta)A,\\
+ \partial_\theta B_\nu&=-\mathsf m_\theta B_\nu+\Bigl[\mathsf r_\theta-\mathsf n_\theta+(1-Mx)\frac{\partial_\theta\varpi}{\partial_x(x\varpi)}\Bigr]\nu .
+\end{align*}
+Close to the horizon $\partial_x(x\varpi)\ne0$, since it is $k$ at $x=0$. As in Section \ref{sharpsec}, $|B_A|\le C'\delta w$ if $A$ is even and $|A|\le2w$. The same argument on the belt of half-width $\sqrt x$ gives $|B_\nu|\le C_3\sqrt x\,\nu$. As long as $Mx\le1$, $C_3$ does not depend on $M$. So we fix the constants in the order $\delta$, $C_2$, $C_3$, $c=2C_3^2$, $M=c+2C_2$, $c_0$, $x_c$, and last the onset $x_s<x_c$, with $Mx_s\le1$ and $4x_s\le\delta^2$.
+
+\emph{Solution.} Equation \eqref{rad} becomes
+\[
+ \dot A=x\bigl[(M+\mathsf n_x-\mathsf r_x)\nu-B_\nu\mathsf s_x\bigr]+x\bigl[(A-B_A)\mathsf s_x+2A\,\mathsf r_x\bigr].
+\]
+Let $A_\nu$ be the integral of the first term, which is known, from $\tau_c$ to $\tau$. As $x\nu\le c_0\sqrt x\,v$, $|A_\nu|$ is at most a multiple of $\int\sqrt x\,v\,\dd\tau$, and $A_\nu=0$ for $|y|\ge\sqrt{x_s}$. Where $|y|\le\sqrt{x_s}$, $w$ is bounded below. So $|A_\nu|\le\frac18w$ if $v$ starts late. We look for
+\[
+ A=-w+A_\nu+\int_{\tau_c}^\tau x\bigl[(A-B_A)\mathsf s_x+2A\,\mathsf r_x\bigr]\dd\tau .
+\]
+On the closed set of even continuous $A$ with $|A+w|\le\frac14w$ the integral is at most a multiple of $x_cw$. For small $x_c$ the right side is a contraction of this set into itself. The solution is smooth as in part 1, and $|B_A|\le\frac18w$ for small $\delta$.
+
+\emph{DEC.} We have $j^2\le(1-cx)\nu^2$ and $B^2\le2B_A^2+2B_\nu^2\le\frac1{32}w^2+cx\,\nu^2$. Since $-A\ge\frac34w$, both $A^2+j^2$ and $B^2+j^2$ are at most $A^2+\nu^2\le(-A+\nu)^2=\rho^2$. This is DEC by \eqref{boost}.
+
+\emph{Energy.} Here $p$ is bounded and $\DD\le\NN+|p|$. So $\dot G\ge\frac12\ell\NN-O(x)$ near the horizon, $G\to\infty$ and $E=G-\ell p\to\infty$.
+\end{proof}
+The exponent one in $\min(f,1)$ arises because a current changes the pressure at first order and costs null flux only at second order. In part 2 the tension $-A$ pays for the small excess that the current needs at $\varkappa_{\rm e}=1$.
+
+\ghead{6}{gframes}{One energy and two radial fluxes}
+\label{frame-comparison}
+Let $t_{\rm B},\phi_{\rm B}$ denote Boyer--Lindquist coordinates. In this section $t=t_{\rm B}$ and $\phi=\phi_{\rm B}-\Omega t_{\rm B}$, where $\Omega=a/(1+a^2)$. Thus $\partial_t=\chi_H$ and $\xi=\partial_t-\Omega\partial_\phi=\partial_{t_{\rm B}}$. The averaging argument of Section~G.1 applies to a stress stationary with respect to either field. We use it for the integrated stress identities only.
+
+With $P=r^2+a^2$, $\Sigma=r^2+a^2\cos^2\theta$, $U_*=P^2-a^2x^2\sin^2\theta$ and $\omega=a(P-x^2)/U_*$, the Carter coframe in \go{bulk}{Section~2} gives
+\[
+ \Nl^2=\Sigma/U_*,\quad \Ql^2=\Sl^2=\Sigma,\quad
+ \Rl^2=U_*\sin^2\theta/\Sigma,\qquad x\varpi=\Omega-\omega .
+\]
+It follows that $\dd A=\Sigma\,\dd\omega_{\!S^2}$ with the unit-sphere measure of Section~1.1. Expansion at $x=0$ gives $k=2a/(1+a^2)^2$, hence \eqref{KN}.
+
+\begin{proof}[Proof of Theorem~\ref{kn}]
+By the averaging argument of Section~G.1, Boyer--Lindquist stationarity suffices for the collar laws. On the full exterior, conservation and decay make both integrated Killing currents vanish and give $p(\infty)=0$. The coframe calculation in \go{bulk}{Section~2} then gives the bulk identity, monotonicity and $G_R>0$. The time slices and the Killing field defining the energy are the same in both descriptions, and $e_1$ is unchanged. Thus the $p$, $E$ and $G$ in that calculation are the ones used here. Theorems~\ref{sign} and~\ref{sharp} give the sign and power examples in the normal frame since $\varkappa_*=\varkappa_{\rm e}=2a$. The examples vanish near their outer boundary and extend smoothly by zero. Under Theorem~\ref{conv} the energy has a finite limit and $\NN$ tends to zero along a sequence. Since $p^+\le\NN/2$, the limit of $E$ is at least $G_R$.
+\end{proof}
+
+\lead{The outgoing contraction}
+Write $e_A$ for the frame of Section~G.1 and $e_A^{\rm C}$ for the Carter frame of Section~2. With the same measure in both frames, define $\DD_{\rm C}$ and $\NN_{\rm C}=\DD_{\rm C}+p$ using the Carter components. By the change to ingoing coordinates in Section~2,
+\[
+ \mathbf l=\frac{x\sqrt\Sigma}{2}(e_0^{\rm C}+e_1),\qquad
+ H_{\rm out}=\frac{x^2}{4}
+ \left(\NN_{\rm C}+2\av{\Sigma T^{\rm C}_{01}}\right).
+\]
+For an admissible exterior stress the two integrated Killing currents vanish by decay and conservation, giving $\av{\Sigma T^{\rm C}_{01}}=0$. Consequently
+\[
+ H_{\rm out}=H_{\rm C}:=x^2\NN_{\rm C}/4,\qquad
+ H_{\rm n}=x^2\NN/4.
+\]
+The first equality is an integrated consequence of the exterior conditions. We do not impose it on arbitrary collars.
+
+The change of frame is
+\[
+ e_0^{\rm C}=\cosh\eta\,e_0+\sinh\eta\,e_3,\qquad
+ \cosh\eta=\frac{P}{\sqrt{U_*}},\qquad
+ \tanh\eta=\frac{ax\sin\theta}{P}.
+\]
+Indeed, the time component fixes $\cosh\eta$ and the component along $e_3$ follows from
+$\omega=a(P-x^2)/U_*$. In particular $\|\eta\|_\infty=O(x)$ uniformly in angle.
+
+The magnitude of this speed agrees with the Carter observer velocity relative to locally nonrotating observers in \cite[Sec.~7.2, (90)--(91)]{vargas} after setting $\Delta=x^2$. The next estimate addresses the effect of the boost on a possibly vanishing null integral.
+
+\begin{lemma}[Flux under an azimuthal boost]\label{frame-bound}
+Consider any smooth change of orthonormal frame by a boost in the $(0,3)$ plane with $b(x)=\sup|\eta|=O(x)$. Use primes for the new components, with the same sphere measure. Then $p$, $E$ and $G$ are unchanged and
+\begin{equation}\label{frame-est}
+ e^{-2b}\DD\le\DD'\le e^{2b}\DD,\qquad
+ \big|\sqrt{H'}-\sqrt H\big|
+ \le \frac{x}{\sqrt{2}}\, b e^b\sqrt{\DD}.
+\end{equation}
+On spheres where $p\ge0$, one has $|H'-H|\le CxH$ for small $x$.
+\end{lemma}
+\begin{proof}
+The boost fixes $e_1$ and leaves the coordinate energy unchanged. At fixed $x$, interpolate with rapidity $s\eta$ for $0\le s\le1$. Write $\rho_s=T(e_{0,s},e_{0,s})$, $j_s=T(e_{0,s},e_{3,s})$, $\DD_s=\int\rho_s\,\dd A$ and $\NN_s=\DD_s+p$. Differentiating the boost gives $\partial_s\rho_s=2\eta j_s$. Lemma~\ref{dec} gives $|j_s|\le\rho_s$, so $e^{-2sb}\DD\le\DD_s\le e^{2sb}\DD$. Its disk inequality also gives $j_s^2\le2\rho_s(\rho_s+T_{11})$. Thus
+\[
+ |\partial_s\NN_s|\le 2\sqrt{2}\,b\sqrt{\DD_s\NN_s}.
+\]
+For $\epsilon>0$, the absolute derivative of $\sqrt{\NN_s+\epsilon}$ is at most $\sqrt{2}\,b e^b\sqrt{\DD}$. Integrate in $s$, let $\epsilon$ decrease to zero and multiply by $x/2$. When $p\ge0$ one has $\DD\le\NN$, giving the last assertion even when $H=0$.
+\end{proof}
+
+The hypothesis on the pressure matters. In the Carter frame take
+$T_{AB}=\Sigma^{-2}\operatorname{diag}(1,-1,1,1)$.
+
+For a direct check use the general conservation equations following (8) in Section~3. In their scaled variables $\rho=B=C_3=1/\Sigma$, $A=-1/\Sigma$ and $j=0$. Thus $\dot A=-2rx/\Sigma^2$ and $B_u=-1/\Sigma^2$, as required. The expression $\Sigma^{-2}(g+2(\omega^0)^2-2(\omega^1)^2)$ extends over both axes on the exterior. The diagonal entries give DEC, and the boost is bounded near infinity, so the decay is $O(r^{-4})$.
+At $a=1$ this is a prescribed test tensor even though the background charge vanishes. Its Carter flux vanishes since $T_{00}+T_{11}=0$. In the normal frame,
+\[
+ H_{\rm n}=\frac{x^2}{4}\int 2\Sigma^{-2}\sinh^2\eta\,\dd A>0
+ \qquad (a>0,\ x>0).
+\]
+Thus a uniform relative comparison for all stresses would fail even on the Kerr--Newman exterior.
+
+\begin{corollary}[Sign and sufficient convergence criteria]\label{frame-laws}
+The conclusions of Theorems~\ref{sign} and~\ref{conv} hold with their flux hypotheses imposed in either frame. The positive-pressure examples of Theorem~\ref{sharp} have the same flux power in both frames.
+\end{corollary}
+\begin{proof}
+For a boost as in Lemma~\ref{frame-bound}, the transformation of the mixed entry is
+\[
+ T'_{03}=\cosh(2\eta)T_{03}
+   +\tfrac12\sinh(2\eta)(T_{00}+T_{33}).
+\]
+By Lemma~\ref{dec} and \eqref{frame-est},
+\[
+ |\NN'-\NN|+\int |T'_{03}-T_{03}|\,\dd A\le Cx\DD'.
+\]
+As $\Rl/\Nl$ is bounded, substitution into all three laws of Lemma~\ref{laws} changes only their error terms. The left sides are unchanged. No derivative of the boost is needed. The two proofs use only these laws, Lemma~\ref{dec} in the chosen frame, and the definitions of $\DD$, $\NN$, $p$ and $H$. They therefore apply with primed components throughout. In the construction of Theorem~\ref{sharp}, $p>0$ for all sufficiently small $x$, so the last assertion follows from Lemma~\ref{frame-bound}.
+\end{proof}
+
+An existence result with a prescribed upper envelope requires separate care. In particular, \eqref{frame-est} need not preserve the zeros of an envelope. We use the normal frame for the witnesses of Theorem~\ref{exact}. For the exterior, $H_{\rm out}=O(x^2 f^2)$ means $\sqrt{\NN_{\rm C}}\le C f$ on a tail for some constant $C$. For continuous $f$ the conditions on $\min(f,1)$ and $f^2$ are unchanged by any fixed positive rescaling. The converse for the exterior uses the constructions of \go{arbitrary}{Theorem~5B} in their own frame. That theorem also treats discontinuous bounds and absolute convergence before angular integration. Theorem~\ref{conv} asserts integrability of the derivative after angular integration.
+
+\lead{Return to the exterior}
+From Section~2 onward, $H$ means $H_{\rm out}$, and $T_{AB}$, $\N$ and $\D$ refer to the Carter frame unless specified otherwise. The direct proof in Section~2.1 records estimates (4)--(6) needed in the convergence and shell arguments. The examples of Section~3 also impose the strong energy condition.
+\endgroup
+\setcounter{equation}{0}
+
+\hd{2. Energy and pressure}{bulk}{2\quad CONSERVATION AND POSITIVITY}{The radial identity and the positive bulk}
+Write $\Delta=x^2$, $u=a^2\cos^2\theta$, $k=a^2-u$, $\Sigma=r^2+u$. Use signature $(-+++)$ and the Carter coframe
+\[
+ \omega^0=\frac{x}{\sqrt\Sigma}(\dd t-a\sin^2\theta\,\dd\phi),\quad
+ \omega^1=\frac{\sqrt\Sigma}{x}\dd r,\quad \omega^2=\sqrt\Sigma\,\dd\theta,\quad
+ \omega^3=\frac{\sin\theta}{\sqrt\Sigma}(P\dd\phi-a\dd t).
+\]
+Let $e_A$ be the dual frame and $T_{AB}=T(e_A,e_B)$. Put $\D=\av{\Sigma T_{00}}$, $p=\av{\Sigma T_{11}}$, $\N=\D+p$. Here $\sqrt{-g}=\Sigma\sin\theta$ and $T^r{}_Y=T^r{}_iY^i$. For $Y=\partial_t,\partial_\phi$, Killing symmetry gives $\nabla_i(T^i{}_jY^j)=0$. By stationarity $\av{\Sigma T^r{}_Y}$ is constant and vanishes at infinity. Indeed $\Sigma T^r{}_{\partial_\phi}=O(r^{-\gamma})$ and the time flux decays one power faster. On each fixed sphere $T^\theta{}_r$ and $T^\theta{}_Y$ are bounded in regular polar patches. The factor $\sin\theta$ in the flux makes the pole terms vanish. Azimuthal derivatives integrate to zero by periodicity. Thus $\av{\Sigma T_{01}}=0$ since $x\sqrt\Sigma\,e_0=P\partial_t+a\partial_\phi$ and $x\sqrt\Sigma\,e_1=\Sigma\nabla r$. Put $\mathbf{l}=x\sqrt\Sigma(e_0+e_1)/2$, where $\dd v=\dd t+(P/x^2)\dd r$ and $\dd\tilde\phi=\dd\phi+(a/x^2)\dd r$ give the regular form in Section 1.1. Then
+\[
+ H=\av{T(\mathbf{l},\mathbf{l})}=x^2\N/4,\qquad E(x)=\int_{1+x}^\infty\av{-\Sigma T^t{}_t}\,\dd r. \tag{1}
+\]
+On the truncated $t$-slice this is $\int T(n_t,\partial_t)\,\dd V$, where $n_t$ is the future unit normal. Write $\dot F=-x\partial_x F$ for any scalar $F$. Integrate $\partial_i(\sqrt{-g}\,T^i{}_r)=\sqrt{-g}\,T^{ij}\partial_r g_{ij}/2$ on a sphere. Projecting $-\Sigma\partial_r g^{-1}/2$ onto the coframe gives diagonal entries $r-\Sigma/x$ twice, then $r,r$, with mixed $03$ entry $-ra\sin\theta/x$. Hence
+\[
+ \dot p=\N+2ra\av{\sin\theta\,T_{03}}-xr\av{2T_{00}+\tr_g T}. \tag{2}
+\]
+\lead{Why the integrated bulk is positive}
+Pressure balance also enters no-short-hair bounds \cite{nqs,hodnull,gs} and scaling identities \cite[Sec.~3.2.1]{virial}. Here the lower endpoint varies. Keeping its radial pressure term gives the following multiplier for the asymptotic time translation.
+
+Define $\CQ^{ij}=-g^{t(i}(\partial_t)^{j)}+\ell\partial_r g^{ij}/2$ in the coordinate basis, and $G=\int_{1+x}^\infty\av{\Sigma\CQ:T}\dd r$. Here $\CQ:T=\CQ^{ij}T_{ij}$. Integrating the radial identity and using $p(\infty)=0$ gives
+\[
+ \boxed{\ E(x)=G(x)-\ell p(x)\ } .
+\]
+Set $L=\ell/x$, $n=\ell r/\Sigma$, $b_0=k/\Sigma$, $U=P-2\ell r=x(r-a^2)$. The diagonal of $\CQ$ is $(A_0,J,-n,D_0)=(1+b_0+L-n,L-n,-n,b_0-n)$. Its only off-diagonal pair is $Z_0=\CQ^{03}=-\sqrt k(U+x^2)/(2\Sigma x)$. Thus
+\[
+ \dot G=\ell\N+O(x\D),\qquad G_R:=\lim_{x\downarrow0}G(x)\in(0,\infty]. \tag{3}
+\]
+For the estimate use $U=O(x)$ and DEC, which bounds every component by $T_{00}$. For example, summing the tests on $e_0\pm e_i,e_0\pm e_j$ with like or opposite signs gives $|T_{ij}|\le T_{00}$. For the sign let $h=\sqrt{(A_0+D_0)^2-4Z_0^2}$. Since $\Sigma-rx=r+u>0$ and $\ell r\ge a^2\ge k$, we have $J>0$ and $D_0\le0$. Also $A_0+D_0=L+(U+k)/\Sigma>0$, and
+\[
+ \Sigma^2 x^2(h^2-L^2)=x^2(U-k)^2+2\ell x\Sigma(U+k)-k(U-x^2)^2>0 .
+\]
+Here $U>0$, $(U-x^2)^2=(1-a^2)^2x^2\le x^2$ and $2\ell\Sigma>x$. Transform the $03$ block by congruence with a boost of diagonal $\cosh\zeta$ and off-diagonal $\sinh\zeta$. Choosing $\tanh(2\zeta)=-2Z_0/(A_0+D_0)$ removes $Z_0$, replacing the sum by $h>L$ and preserving the difference, so $D'_0\le D_0$. Then $A'_0-|D'_0|-J-n=h-L>0$. In this frame DEC gives $\CQ:T\ge (h-L)T^\prime_{00}>0$ wherever $T\ne0$. Continuity gives positivity on an open set, so $G$ increases weakly inward to $G_R>0$.
+
+\hd{2.1 Proof of Theorem 1}{sign}{2.1\quad PROOF OF THEOREM 1}{When the pressure cannot reverse the sign}
+All estimates are on a sufficiently small collar for a fixed spin. Write $\tau=-\log x$ and $p^+=\max(p,0)$. On $p>0$, DEC implies $\D\le\N$, $\N\ge2p$. By (2)--(3),
+\[
+ |\dot p|\le C\N,\qquad \dot G\ge(\ell-Cx)\N\ge\ell\N/2. \tag{4}
+\]
+\textbf{Finite bulk requires no rate bound.} If $G_R<\infty$, then $p^+$ has finite total variation, since it is locally Lipschitz and its derivative vanishes almost everywhere on $p\le0$. At each differentiability point with $p^+=0$ it has a minimum, even if the zero set has positive measure. Equation (4) also gives $\int p^+\,\dd\tau<\infty$, so its limit is zero. This proves $\liminf E\ge G_R$ with no hypothesis on $H$.
+
+\textbf{Infinite bulk.} If $G_R=\infty$, bounded $p^+$ already implies $E\to+\infty$. This proves the case $a>1/2$ under $H=O(x^2)$ since $p^+\le\N/2$.
+
+\lead{A null pairing under DEC}
+For $0\le t\le1$ let $v_\pm=e_0\pm\sqrt{1-t^2}\,e_1+\epsilon t e_3$, with $\epsilon$ chosen against $T_{03}$. Add the two nonnegative terms $T(v_+,v_-)$ and $t^2 T(e_0+e_3,e_0-e_3)$. The $T_{33}$ terms cancel. Division by $1+t^2$ gives
+\[
+ T_{00}-\frac{2t}{1+t^2}|T_{03}|\ \ge\ \frac{1-t^2}{1+t^2}T_{11}. \tag{5}
+\]
+For $a\le1/2$ take $t/(1+t^2)=a$, $\gamma_0=\sqrt{1-4a^2}$. Since $r\sin\theta\le\Sigma$, the first two terms of (2) together are at least $p+\av{\Sigma(T_{00}-2a|T_{03}|)}$. The remaining term costs at most $C x\D$.
+
+\lead{Below half spin}
+The average just obtained is at least both $\gamma_0 p$ and $(1-2a)\D$. Taking a convex combination with weight $Cx/(1-2a)$ on the second bound absorbs the error. Thus on $p>0$,
+\[
+ \dot p\ge(\lambda_c-C_a x)p,\qquad \lambda_c=1+\gamma_0=2-\sigma_c . \tag{6}
+\]
+If positive anywhere sufficiently far inward, $p$ stays positive. Then $x^{\lambda_c}p\exp(-C_a x)$ is nondecreasing inward. By $x^{\lambda_c}p\le2H/x^{\sigma_c}$ the subsequence hypothesis forces $x^{\lambda_c}p\to L_*\in(0,\infty)$. Use the middle bound in (4), $\dot G\ge(\ell-Cx)\N\ge2(\ell-Cx)p$. For any $0<\varepsilon<1$, start the integral late enough that $Cx\le\varepsilon\ell$. Since $p(\tau)\sim L_*e^{\lambda_c\tau}$, integrating upper and lower exponential bounds gives $\int^\tau p\,\dd s\sim p(\tau)/\lambda_c$. Hence
+\[
+ \liminf\frac{G}{\ell p}\ge\frac{2(1-\varepsilon)}{\lambda_c}.
+\]
+Letting $\varepsilon\downarrow0$ gives $2/\lambda_c>1$, hence $E\to+\infty$. Otherwise $p\le0$ near the horizon and $E\ge G$. In particular, $\liminf E<G_R$ would force $H/x^{\sigma_c}\to\infty$ as a full limit.
+
+\lead{Exactly half spin}
+Now (5) gives $\dot p\ge p-Cx\D$. On $p>0$, $H=O(x)$ implies $x\D=O(1)$, hence $\dot p\ge p-C_0$. If $p$ ever exceeds $C_0$ on this collar, it stays above it. Then $x(p-C_0)$ is nondecreasing inward and bounded by $2H/x$. Thus $xp$ tends to a strictly positive finite limit. The preceding integration with $\lambda_c=1$ gives $E\to+\infty$. Otherwise $p^+$ is bounded, already covered above. \hfill$\square$
+
+\hd{3. Conservation with angular support}{belt}{3\quad CONSTRUCTIONS FOR THEOREMS 2 AND 3}{Solving both conservation equations}
+Use scaled Carter components $\Sigma(T_{00},T_{11},T_{22},T_{33},T_{03})=(\rho,A,B,\rho,j)$ and their symmetric partners, with all others zero. Here $\rho$ is the \emph{scaled} density. For the strong energy condition we require $(T-\tfrac12(\tr_g T)g)(v,v)\ge0$ on timelike $v$. Since $T_{33}=T_{00}$, a $03$ boost gives scaled diagonal entries $\sqrt{\rho^2-j^2}$ in this block. Thus for $\rho>0$ it suffices to have
+\[
+ \max(A^2,B^2)+j^2<\rho^2 . \tag{7}
+\]
+This gives DEC in every frame. It gives strict SEC at every nonzero point, since $2\sqrt{\rho^2-j^2}+A+B>0$ and all three density-plus-pressure sums are positive. DEC is saturated in the azimuthal pressure. Where $\rho=0$ the construction gives $T=0$.
+
+\lead{Exact angular solution}
+Work in the belt $0\le u<\delta<a^2/2$. The radial equation and the angular equation are
+\begin{align*}
+ j&=\frac{\Sigma}{2r\sqrt k}(\dot A-A-\rho)+\frac{x}{2\sqrt k}(A+2\rho+B),\\
+ B_u&=\frac{A-\rho}{2\Sigma}+\frac{xj}{\Sigma\sqrt k}
+             +\frac{P(B-\rho)}{2k\Sigma}. \tag{8}
+\end{align*}
+To derive these, substitute the coframe in $\partial_i(\sqrt{-g}T^i{}_b)=\sqrt{-g}T^{ij}\partial_b g_{ij}/2$. On either open hemisphere $\sqrt{-g}=\Sigma/(2a\sqrt u)$ in $(t,r,u,\phi)$. The $r,u$ rows of $T^i{}_j$ have only diagonal entries $A/\Sigma,B/\Sigma$. The angular left side after removing $1/(2a\sqrt u)$ is $B_u-B/(2u)$. For a general scaled azimuthal pressure $C_3$, the angular right side after adding $B/(2u)$ is
+\[
+ (A-\rho)/(2\Sigma)+xj/(\Sigma\sqrt k)+P(B-C_3)/(2k\Sigma).
+\]
+The radial equation is $\dot A=A+\rho-rx(A+\rho+B+C_3)/\Sigma+2r\sqrt k\,j/\Sigma$. The time and azimuthal equations vanish. Substitute $j$ in the second line to get $B_u=h B+F$ with
+\[
+ h=\frac{P+x^2}{2k\Sigma},\quad F=\frac{A-\rho}{2\Sigma}
+ +\frac{x(\dot A-A-\rho)}{2rk}+\frac{x^2(A+2\rho)-P\rho}{2k\Sigma}.
+\]
+Take $B(u)=-\int_u^\delta\exp(-\int_u^v h(s)\dd s)F(v)\dd v$. This solves (8) with zero edge value. The kernel is exactly
+\[
+ \left(\frac{a^2-v}{a^2-u}\frac{r^2+u}{r^2+v}\right)^{(P+x^2)/(2P)} .
+\]
+
+\lead{A uniform approximation}
+Write $w=\exp[-u/(\delta-u)]$ inside, zero outside, and $W=\av w>0$. Use $A=w f(\tau)$, $\rho=w g(\tau)$ with $g\ge0$ and $|f|+|\dot f|\le K g$. For $x\le1/4$ the coefficients of $F$ are bounded in terms of $a$. Since $w$ decreases and the kernel is at most one, $|B|\le C_{a,K}\delta\rho$. The first line of (8), using smooth coefficient variation from $u=0$, gives
+\[
+ j=j_0+O_{a,K}(\delta\rho),\qquad j_0=\frac{r\dot A-A-(1-x)\rho}{2a}. \tag{9}
+\]
+We call $1-\sqrt{\max(A^2,B^2)+j^2}/\rho$ the disk margin at positive density. The error includes the equatorial $xB$ term. Smoothness in $u$ gives equatorial regularity. Equations (8) preserve flat edges and smooth radial cutoffs. The stress vanishes near the axes.
+
+\hd{3.1 Sharp powers}{powers}{3.1\quad PROOF OF THEOREM 2}{Two growth rates give opposite signs}
+Fix $0<d<\sigma_c$, $\lambda=2-d$. We first choose a constant density ratio $R_0>1$ with
+\[
+ m(R_0)=1+R_0-2a\sqrt{R_0^2-1}<\lambda .
+\]
+If $a<1/2$, the minimum occurs at $R_0=1/\sqrt{1-4a^2}$ and equals $1+\sqrt{1-4a^2}$. At $a=1/2$ the infimum is $1$. Above $1/2$, $m\to-\infty$ with $R_0$. These three cases give exactly the range just specified. Choose two numbers with
+\[
+ \max(0,m(R_0))<h_-<\lambda<2<1+R_0<h_+<1+R_0+2a\sqrt{R_0^2-1}.
+ \tag{10}
+\]
+\lead{A smooth cycle and its onset}
+Use a smooth periodic function $h(\tau)$ taking values in $[h_-,h_+]$ with mean $\lambda$ and long plateaus at each endpoint. For period $T_*$ put $\alpha=(\lambda-h_-)/(h_+-h_-)$. Take constant lengths $(1-\alpha)T_*-1$ and $\alpha T_*-1$, separated by two unit transitions. Use a smooth nondecreasing step $\chi$, zero on $(-\infty,0]$, one on $[1,\infty)$ and strictly increasing between, and $1-\chi$ on the return. Their integrals sum to one. Choose $T_*$ large as specified below.
+
+Put $\tau=\log(x_c/x)$, $z=\exp(\int_0^\tau h(s)\dd s)$ and use the construction (8) with
+\[
+ A=w z\chi(\tau),\qquad \rho=w z(R_0\chi(\tau)+\dot\chi(\tau)).
+\]
+The logarithmic derivative of $z$ is bounded, so the uniform hypothesis of (9) holds. It gives
+\[
+ j=\frac{h-1-R_0}{2a}A+O_{a,R_0,h_+}((\delta+x_c)\rho).
+\]
+Indeed $r\dot A-A-(1-x)\rho=(h-1-R_0)A+xwz[(h+R_0)\chi+2\dot\chi]$. By (10) the Euclidean norm of $(A,(h-1-R_0)A/(2a))$ is at most $(1-\eta)\rho$ for some $\eta>0$, uniformly over the whole cycle. Taking $\delta,x_c$ sufficiently small gives (7), including throughout the ramp. The tensor vanishes for $x\ge x_c$.
+
+\lead{Energy at the two ends of a cycle}
+For $\tau\ge1$, $p=Wz$, $\N=(1+R_0)Wz$, and $z\asymp e^{\lambda\tau}$ since $h-\lambda$ has bounded primitive. Thus $H\asymp x^d$ and $G_R=\infty$. Write $q=E/(\ell Wz)$. By (3),
+\[
+ \dot q+h q=1+R_0-h+O(x).
+\]
+The solution approaches the unique periodic solution of the equation without the error. Indeed the homogeneous propagator is at most $e^{-h_-(\tau-s)}$, which also makes the convolution of the vanishing error tend to zero. Set $M=\max|1+R_0-h|/h_-$ and $q_\pm^*=(1+R_0)/h_\pm-1$. The periodic solution is bounded by $M$ independently of $T_*$. For plateau lengths $L_\pm$ choose $T_*$ large enough that
+\[
+ (M+|q_\pm^*|)e^{-h_\pm L_\pm}<|q_\pm^*|/2 .
+\]
+This bounds the end errors on both plateaus. The targets have opposite signs, so $z\to\infty$ gives the two divergent subsequences. The choices of $\delta,x_c$ require only the endpoints of the range of $h$. \hfill$\square$
+
+\hd{3.2 A single shell}{shell}{3.2\quad THEOREM 3\quad /\quad A SINGLE SHELL}{Closing a shell at and above half spin}
+We now seek a different example with $H$ identically zero in gaps. The difficulty is turning the radial pressure off toward the horizon. For $a=1/2$ the first correction in $x$ in (9) makes the cutoff possible. All constants below are for fixed $a\ge1/2$.
+
+\lead{A single shell}
+Take $X>0$ small, $s=\log(X/x)$, $\delta=X^2$. The shell lies in $0<s<3$, so $Xe^{-3}\le x\le X$ on its closure. Let $M_0>0$ be an amplitude and set
+\[
+ b=\chi(s)\chi(3-s),\quad o=\chi'(s)\chi(3-s),\quad c=\chi(s)\chi'(3-s),\qquad
+ \dot b=o-c.
+\]
+Here the dot differentiates in $s$, which differs from $\tau$ only by a constant. Define
+\[
+ m=\begin{cases}4/x,&a=1/2,\\2/(2a-1),&a>1/2,\end{cases}
+ \quad D=\frac{M_0}{W}\,w e^{4s},\qquad A=D b,\qquad \rho=D(2b+o+mc).
+ \tag{11}
+\]
+The three coefficients $b,o,c$ are nonnegative. Since $m\ge2$ on the shell, $|A|+|\dot A|\le4\rho$. No derivative of $\rho$ enters (8). Extend by zero on both sides, and solve (8) on each sphere. All the cutoffs are flat, and the angular width is fixed within a given shell.
+
+\lead{Why the energy conditions survive the cutoff}
+Substitution into (9) gives $j=j_0+O_a(X^2\rho)$, $|B|=O_a(X^2\rho)$, with
+\[
+ 2a j_0=D\big[(1+6x)b+2xo-\{r+(1-x)m\}c\big]. \tag{12}
+\]
+At $\rho>0$ the pair $(A,j_0)/\rho$ is a convex combination of
+\[
+ \left(\tfrac12,\tfrac{1+6x}{4a}\right),\qquad
+ (0,x/a),\qquad \left(0,-\tfrac{1-x+r/m}{2a}\right)
+\]
+with weights proportional to $2b,o,mc$. The first two have norm uniformly below one for small $X$. If $a>1/2$, the last norm is below one by $[(2a-1)+(3-2a)x]/(4a)\ge x$ for $x\le1/4$, since subtracting $4ax$ from the numerator leaves $(2a-1)(1-3x)>0$. If $a=1/2$, the last norm is exactly
+\[
+ 1-\tfrac34x+\tfrac14 x^2\ \le\ 1-x/2 .
+\]
+Consequently the disk margin for $(A,j_0)/\rho$ is at least $c_a X$ with $c_a>0$ in both cases. The errors of order $X^2$ are smaller for sufficiently small $X$. Since $\max(|A|,|B|)\le|A|+|B|$, the triangle inequality proves (7). This controls every point of the shell, including the thin region where the cutoff is almost complete. At $\rho=0$ the bound in (9) gives $B=j=0$.
+
+\lead{Cost in the null contraction}
+Averaging (11) eliminates $W$. Hence $0\le H\le C_a M_0 X^{\sigma_c}$ on the shell by (1). At half spin the factor $4/x$ costs one power of $X$. At higher spin $m$ is fixed. The statement is uniform in amplitude.
+
+\hd{3.3 Separated shells}{seq}{3.3\quad PROOF OF THEOREM 3}{Placing shells without losing the signs}
+Let $E_X,G_X$ denote the contributions of the single shell (11). Use its own logarithmic variable $s=\log(X/x)$. Both contributions are zero at $s=0$.
+
+\lead{A negative cutoff before the closing ramp}
+On $0\le s\le2$, one has $c=0$, $b=\chi$, $o=\chi'$, and
+\[
+ p_X=M_0 e^{4s}\chi,\qquad \N_X=M_0 e^{4s}(3\chi+\chi').
+\]
+The error in (3) integrates to $O_a(XM_0)$ on this interval. Consequently
+\begin{align*}
+ \frac{E_X(2)}{\ell M_0}
+ &=\int_0^2 e^{4s}(3\chi+\chi')\,\dd s-e^8+O_a(X)\\
+ &=-\int_0^2 e^{4s}\chi(s)\,\dd s+O_a(X).
+\end{align*}
+The second line uses $(e^{4s}\chi)'=e^{4s}(4\chi+\chi')$. In particular $E_X(2)\le-c_1 M_0$ with $c_1>0$ independent of sufficiently small $X$ and arbitrary $M_0>0$.
+
+\lead{Positive total contribution of each complete shell}
+During closing, $\rho$ can be large and the preceding small-error comparison need not be uniform. Instead use positivity of the bulk. From (3) on $1\le s\le2$,
+\[
+ G_X(3)\ge G_X(2)\ge \tfrac12\ell M_0\int_1^2 3e^{4s}\,\dd s .
+\]
+At $s=3$ the pressure has vanished. Thus the complete shell has finite energy $E_X(3)=G_X(3)\ge c_2 M_0$ for a fixed $c_2>0$. There is no assumption that $E_X(3)/M_0$ is bounded above as $X\to0$.
+
+\lead{The admissible loss factor}
+Fix $\omega(x)>0$ tending to infinity as $x\downarrow0$. At outer scale $X$ take
+\[
+ M(X)=\min\left\{|\log X|,\inf_{Xe^{-3}\le y\le X}\omega(y)\right\}.
+\]
+This tends to infinity. Once shells $1,\ldots,n-1$ have been fixed, let $S_{n-1}\ge0$ be their finite total energy, with $S_0=0$. Choose $X_n\le1/200$ so small that $c_1 M_n>S_{n-1}+n$ for $M_n=M(X_n)$ and, when $n>1$, $X_n<e^{-4}X_{n-1}$. The size bound follows from \go{uniform}{Appendix A} and is independent of amplitude by linearity.
+
+The shells are disjoint and locally finite on the exterior. Their sum is smooth and conserved and satisfies DEC and SEC. At $x=X_n e^{-2}$ its energy is below $-n$. At $x=X_n e^{-3}$ the energy is at least $c_2 M_n$. On shell $n$, $X_n\le e^3x$ and $M_n\le\min\{\omega(x),|\log x|\}$. Hence $H=O(x^{\sigma_c}\omega(x))$ and $H\to0$. In the intervening gaps $T=0$. \hfill$\square$
+
+\lead{Why the quantifier matters}
+The proof also works if the window infima are unbounded along scales $X\downarrow0$. Isolated spikes need not suffice. For example, if $\omega=1$ except at $e^{-n}$ where $\omega=n$, continuity of $H$ restores $H=O(x^{\sigma_c})$. At and above half spin the constructed examples have $\liminf H/x^q=0$ for every real $q$. Below half spin a bounded subsequence at the critical exponent suffices for Theorem 1.
+
+\hd{4. Convergence criterion}{conv}{4\quad CONVERGENCE OF THE ENERGY}{When does a rate guarantee a finite limit?}
+At finite bulk, $E=G-\ell p$ and $p^+\to0$ reduce convergence to a question about $p^-=\max(-p,0)$. The following criterion tells us when a rate bound alone settles it. Use $\tau=-\log x$ on $0<x\le1$.
+
+\boxtext{\textbf{Theorem 4 (universal convergence).} Fix $0<a\le1$. Let $f$ be smooth, positive and bounded on $[0,\infty)$, with no further decay or derivative condition. Among admissible stresses subject to
+\[
+                         H=O(x^2 f(\tau)^2), \tag{13}
+\]
+every cutoff energy converges to a finite positive limit if and only if $f\in L^1(\dd\tau)$. In the sufficient direction convergence is absolute. In the other direction there is a smooth example with strict DEC and SEC on the open exterior, bounded Carter components near the horizon, finite bulk, $H=o(x^2 f^2)$ and distinct positive lower and upper limits.}
+
+\lead{Proof of sufficiency for an arbitrary stress}
+Under DEC the covectors $T(e_0\pm e_1,\cdot)$ are causal or zero. Averaging both squared causal inequalities cancels the $T_{01}^2$ terms and gives
+\[
+ T_{02}^2+T_{12}^2+T_{03}^2+T_{13}^2\le T_{00}^2-T_{11}^2,\quad
+ \av{\Sigma|T_{03}|}\le\sqrt{(\D-p)(\D+p)}\le\sqrt{2\D\N}. \tag{14}
+\]
+The integral bound uses Cauchy--Schwarz on $\sqrt{\Sigma(T_{00}-T_{11})}\sqrt{\Sigma(T_{00}+T_{11})}$. It holds without a diagonal ansatz. Equations (1), (2), (13) yield $\N=O(f^2)$ and
+\[
+ |\dot p|\le C(\N+x\D+\sqrt{\D\N})\le C'(x+f)(1+|p|),
+\]
+since $\D=\N-p$ and $f$ is bounded. For integrable $f$, use $|\partial_\tau\log\sqrt{1+p^2}|\le\sqrt2 C'(x+f)$ to obtain bounded $p$ and $\D$. Now $|\dot p|$ and $\dot G$ are integrable. Direct coframe projection gives
+\[
+ -\Sigma T^t{}_t=P T_{00}+k T_{33}-\frac{(P+x^2)\sqrt k}{x}T_{03}.
+\]
+Thus $\av{|x\Sigma T^t{}_t|}\le C(x\D+\sqrt{\D\N})\in L^1(\dd\tau)$. The absolute value is taken before angular integration. The outer integrand is $O(r^{-1-\gamma})$ by decay. Finite bulk and $p^+\to0$ in Section 2.1 give strict positivity. For unbounded or discontinuous bounds see \go{arbitrary}{Theorem 5B}. \hfill$\square$
+
+\lead{A logarithmic boundary}
+The square root in (14) explains the exponent in the logarithmic example. When $\D$ is bounded, the azimuthal current is controlled in spherical mean by $O(\sqrt{H}/x)$. For $H=O(x^2(1+|\log x|)^{-q})$, the resulting bound is $O((1+\tau)^{-q/2})$, integrable in $\tau$ for $q>2$. Sections 4.1--4.2 give failure at $q=2$ with $f=(1+\tau)^{-1}$, hence also for every weaker power bound. Even $H=o(x^2/(1+\tau)^2)$ is insufficient. Take $f=1/[(1+\tau)\log(e+\tau)]$. The criterion concerns a guarantee for \emph{all} stresses beneath the bound. Individual stresses can converge under weaker assumptions.
+
+\hd{4.1 A conserved seed}{seed}{4.1\quad THEOREM 4\quad /\quad CONVERSE}{A seed adapted to the prescribed rate}
+Suppose $f$ is smooth, bounded, strictly positive and $\int_0^\infty f=\infty$. Set
+\[
+ F_0(\tau)=\int_0^\tau f(t)\,\dd t,\quad
+ \Phi=\log(1+F_0),\quad \psi=\dot\Phi=\frac{f}{1+F_0},\qquad U_f=\|f\|_\infty .
+\]
+Then $\Phi\to\infty$, $0<\psi\le f$, and $\int_0^\infty\psi^2\dd\tau\le U_f\int_0^\infty f/(1+F_0)^2\dd\tau=U_f$. This separates the unbounded phase from its finite squared derivative integral.
+
+\lead{Conservation with equal transverse pressures}
+Set $\Sigma(T_{00},T_{11},T_{22},T_{33},T_{03})=(2Z-A,A,B,B,j)$ with all other independent entries zero. Putting $C_3=B$ in the general divergence equations in Section 3 gives
+\[
+ \dot A=2Z-\frac{2r}{\Sigma}[x(B+Z)-\sqrt k\,j],\qquad
+ B_u=\frac{A-Z+xj/\sqrt k}{\Sigma}. \tag{15}
+\]
+For $0<x<1$, $\tau=-\log x$, use the smooth step from Section 3.1 and set
+\[
+ V(x)=\chi(\tau)\psi(\tau)^2+(1-\chi(\tau))x^2e^{-x^2},\qquad
+ J(x)=2\int_x^\infty V(y)\,\frac{\dd y}{y},
+\]
+where $V=x^2e^{-x^2}$ for $x\ge1$. Then $V>0$, $\dot J=2V$, and $J=e^{-x^2}$ for $x\ge1$. Also $J(0^+)\le 1+2U_f$. On $0<x\le1$ we have $V\ge c_f\psi^2$ for $c_f=\min(1,e^{-3}/U_f^2)$, using $x^2e^{-x^2}\ge e^{-3}$ on the ramp and $V=\psi^2$ for $\tau\ge1$.
+
+\lead{The seed and the order of choices}
+Take $h_0=\sqrt r$, $\rho_0=h_0/\Sigma^2$, $p_{t0}=\rho_0(1-\Sigma/(4r^2))\in[\rho_0/2,3\rho_0/4]$. Use
+\[
+ A_s=-\frac{h_0}{\Sigma}+\alpha\Sigma J,\quad
+ B_s=\frac{h_0}{\Sigma}-\frac{h_0'}{2r}+\alpha\Sigma(J-V),\quad
+ Z_s=\alpha\Sigma V,\quad j_s=0 .
+\]
+Direct differentiation verifies (15), using $\dot J=2V$ and $\Sigma_u=1$. At the poles, $X=\sin\theta\cos\phi$, $Y=\sin\theta\sin\phi$ give $\sin^2\theta\,\dd\phi=X\dd Y-Y\dd X$. Thus the seed is smooth by
+\[
+ T_s=p_{ts}g+(\rho_s+p_{ts})(\omega^0)^2+(p_{rs}-p_{ts})(\omega^1)^2 .
+\] It decays as $O(r^{-7/2})$ at infinity in both the Carter and slice-normal frames. Their relative speed $a\sin\theta\,x/P$ is $O(r^{-1})$ at infinity.
+
+Choose $0<\alpha\le[400(1+2U_f)]^{-1}$. Then $\alpha J\le\rho_0/16$. Indeed $\rho_0\ge1/25$ on $0<x\le1$, and $J/\rho_0\le25x^4e^{-x^2}<14$ beyond. In unscaled orthonormal components,
+\[
+ \rho_s=\rho_0+\alpha(2V-J),\quad p_{rs}=-\rho_0+\alpha J,\quad
+ p_{ts}=p_{t0}+\alpha(J-V).
+\]
+Thus $-p_{rs}\ge15\rho_0/16$, $\rho_s+p_{rs}=2\alpha V>0$ and
+\[
+ \rho_s-p_{ts}\ge\rho_0/8,\quad \rho_s+p_{ts}\ge3\rho_0/2,\quad
+ \rho_s+p_{rs}+2p_{ts}=2p_{t0}+2\alpha J\ge\rho_0 .
+\]
+The transverse and trace bounds hold independently of $\alpha$ in this range. None needs small $\alpha V$. The seed pressure $p_s=\av{A_s}$ tends to a negative limit since $J$ converges.
+
+\hd{4.2 Strict inequalities}{loss}{4.2\quad THEOREM 4\quad /\quad CONVERSE}{Controlling the current when the rate is small}
+Use the belt of Section 3 with $\delta=a^2/4$. To avoid a current of order $x$ where $f\ll x$, set
+\[
+ I_*(u)=\int_u^\delta\frac{w(t)}{1+t}\dd t,\qquad
+ A_*=w-\frac{r^2-1}{\Sigma}I_*,\qquad B_*=-\frac{1+u}{\Sigma}I_*.
+\]
+Then $\dot A_*=-2rxB_*/\Sigma$, $(B_*)_u=A_*/\Sigma$, so (15) holds with $Z=j=0$. Since $I_*\le\delta w$, we have $3w/4\le A_*\le w$ and $|B_*|\le w/4$. For any fixed phase $\beta$ put
+\[
+ g=\chi(\tau)\sin(\Phi+\beta),\quad L_*=\tfrac12 d\dot g A_*,\quad
+ A_1=dgA_*,\quad B_1=dgB_*+C,\quad Z_1=0 .
+\]
+Equation (15) for this perturbation is solved by
+\[
+ C_u-\frac{x^2 C}{k\Sigma}=\frac{x L_*}{rk},\qquad C(\delta)=0,\qquad
+ j_1=\frac{\Sigma L_*/r+xC}{\sqrt k}. \tag{16}
+\]
+Extend by zero for $x\ge1$ or $u\ge\delta$. Flatness of the source and differentiation of (16) give zero jets of $C,j_1$ at the belt edge. The step is flat at switch-on. The perturbation vanishes near both poles and is smooth in $u$ across the equator.
+
+\lead{Bounds uniform in the phase}
+Let $C_f=1+\|\dot\chi\|_\infty/\min_{[0,1]}\psi$. Then $|\dot g|\le C_f\psi$ and $|\dot g|\le\psi$ on $\tau\ge1$. These bounds involve no derivative of $f$. The inward kernel in (16) is at most one. Using $k\ge3a^2/4$, $\delta=a^2/4$, $\Sigma/r\le9/4$ gives
+\[
+ |C|\le C_f dxw\psi/6,\qquad |j_1|\le\frac{31 C_f}{12\sqrt3\,a}dw\psi .
+\]
+Put $Q_f=31 C_f(1+U_f)/(12\sqrt3\,a)$. After fixing $\alpha$, take $d>0$ with $dQ_f\le\min(10^{-3},\sqrt{\alpha c_f/8})$. Since $Q_f\ge\max(1,1/4+C_fU_f/6)$, we get $|A_1|,|B_1|,|j_1|\le10^{-3}$ and $|j_1|\le dQ_f\psi$.
+
+\lead{All seven inequalities}
+For the total scaled entries write $\rho=2Z_s-A$. On $0<x\le1$ we have $\Sigma\rho_0\ge1/5$, hence $\rho+B\ge1/4>2|j_1|$. A $03$ boost gives $(\rho',A,B,B')=(\rho-D_b,A,B,B-D_b)$, with
+\[
+ D_b=\frac{2 j_1^2}{\rho+B+\sqrt{(\rho+B)^2-4j_1^2}}
+ \le 8j_1^2\le\alpha c_f\psi^2\le Z_s .
+\]
+Thus $\rho'+A=2Z_s-D_b>0$. The other six margins are $\rho'-A$, $\rho'\pm B$, $\rho'\pm B'$ and $\rho'+A+B+B'=2Z_s+2B-2D_b$. Each starts at least at $1/40$ for the seed and loses at most $2\cdot10^{-3}+16\cdot10^{-6}$, including the double loss in $\rho'+B'$ and the trace sum. Outside the collar only the seed remains.
+
+On $\tau\ge1$, $\N=2\alpha\av\Sigma\psi^2$, so $H=o(x^2 f^2)$. The Carter entries stay bounded, and (3) has integrable right side. The outer bulk density is $O(r^{-3/2})$. Now $p=p_s+dg\av{A_*}$ with $\av{A_*}\to W>0$. Since $\Phi\to\infty$ continuously, $E=G-\ell p$ has limiting gap $2\ell d W$ and positive lower limit by Section 2.1. \hfill$\square$
+
+\hd{4.3 Equal radial contractions}{match}{4.3\quad WHAT THE NULL CONTRACTIONS DETERMINE}{Matching the data while changing the limit}
+Fix $\mathbf{l}$ as in Section 1.1 and $\mathbf{m}=\partial_r|_{v,\theta,\tilde\phi}$. We compare two stresses using the same normalization of these vectors.
+
+\boxtext{\textbf{Corollary 5.} Fix $0<a\le1$ and any smooth, bounded, strictly positive $f$ with $\int_0^\infty f=\infty$. There are two smooth axisymmetric admissible stresses satisfying strict DEC and SEC on $r>1$. They agree for $x\ge1$, have identical $T(\mathbf{l},\mathbf{l})$ and $T(\mathbf{m},\mathbf{m})$ pointwise and share the same finite $G_R>0$. Both have $H=o(x^2f^2)$. One cutoff energy converges absolutely to $E_0$, while the other's set of limiting values is the entire interval $[E_0-\ell dW,E_0+\ell dW]\subset(0,\infty)$.}
+
+\lead{Equality of the radial contractions}
+Use the seed of Section 4.1 and its perturbation from Section 4.2. Both satisfy $T_{01}=0$ and $T_{00}+T_{11}=2Z_s/\Sigma$. Hence
+\[
+ T(\mathbf{l},\mathbf{l})=x^2 Z_s/2,\qquad
+ \frac{H}{x^2 f^2}=\frac{\alpha\av{\Sigma}}{2(1+F_0)^2}\longrightarrow0
+ \quad(\tau\ge1).
+\]
+For the seed, $j_s=0$ and the other Carter entries are bounded near the horizon. Its energy density in Section 4 is absolutely integrable. Denote the energy limit by $E_0$.
+
+\lead{Equality of the bulk limits}
+The amplitude $d$ in Section 4.2 works for every phase $\beta$ because $|\sin(\Phi+\beta)|,|\cos(\Phi+\beta)|\le1$ give the same $C_f,Q_f$. At any cutoff, linearity in $g,\dot g$ expresses the perturbation and its angular solution (16) as a linear combination of the responses at phases $0,\pi/2$. Both responses have bulk limits by Section 4.2. Thus the difference of the bulk limits is $d(c_1\cos\beta+c_2\sin\beta)$ for real constants $c_1,c_2$. Choose a zero, taking any phase if both constants vanish. This fixes a single stationary tensor.
+
+Since $\N-\N_s=0$, the remaining coefficients of $\dot G$ are $O(x)$ on a perturbation of size $O(d)$. Integrating from the matched limit gives $G-G_s=O(d\,x)$. This uses linearity without assuming DEC for the difference. Since $\av{A_*}=W+O(x)$,
+\[
+ E=E_0-\ell dW\sin(\Phi+\beta)+o(1),\qquad E_0=G_R-\ell p_s(0^+).
+\]
+The continuous unbounded phase gives the full interval. Also $dW<-p_s(0^+)$ since $d\le10^{-3}$, $w\le1$ and $-A_s\ge3/16$ on the collar. 
+
+\lead{Regularity at the horizon}
+In the ingoing chart, $\mathbf{m}=\sqrt\Sigma(e_1-e_0)/x$ is smooth. Both stresses have $T(\mathbf{m},\mathbf{m})=2Z_s/x^2$. Their mixed contraction $T(\mathbf{l},\mathbf{m})=A-Z_s$ can differ. The bulk integrals agree in the limit. \go{bulkcriterion}{Proposition 5A} gives the general test for finiteness.
+
+Although the Carter components are bounded, neither stress is integrable in a regular ingoing norm near the horizon. Indeed $Z_s=\alpha\Sigma\psi^2$ on the tail. The integral of $T(\mathbf{m},\mathbf{m})$ in $x$ dominates a positive multiple of $\int_1^\infty e^\tau\psi^2\,\dd\tau$, which diverges since
+\[
+ \left(\int_1^T\psi\,\dd\tau\right)^2\le
+ \int_1^T e^{-\tau}\,\dd\tau\int_1^T e^\tau\psi^2\,\dd\tau,
+ \qquad \Phi(T)\to\infty .
+\]
+Thus bounded Carter components and rapid decay of $H$ can coexist with a divergent ingoing stress integral. \hfill$\square$
+
+\hd{4.4 The bulk from a null measurement}{bulkcriterion}{4.4\quad AN INDIVIDUAL STRESS}{Exactly what the null integral determines}
+Can $H$ distinguish a finite bulk from an infinite one? Put
+\[
+ I(\tau)=\int_0^\tau\N(s)\,\dd s
+        =4\int_{e^{-\tau}}^1\frac{H(y)}{y^3}\,\dd y .
+\]
+\boxtext{\textbf{Proposition 5A.} For every admissible stress at fixed rotating extremal spin,
+\[
+ G_R<\infty\quad\Longleftrightarrow\quad I(\infty)<\infty.
+\]
+If $I(\infty)=\infty$, then $G(\tau)/I(\tau)\to\ell$. If $I(\infty)<\infty$, then $|p(\tau)|=o(\tau)$. In the latter case $\int^\infty\sqrt{\N}\,\dd\tau<\infty$ suffices for absolute convergence to a finite positive energy.}
+
+\lead{An estimate uniform in the terminal depth}
+By (2), (14) and $\D\le\N+|p|$ we have
+\[
+ |\dot p|\le C(\N+x|p|+\sqrt{\N|p|})\le C_1\N+|p|/2 .
+\]
+Indeed $|\dot p|\le\N+4x\D+2\sqrt{2\D\N}$. Use $2\sqrt{2\N|p|}\le8\N+|p|/4$ to take $C_1=13$ for $x\le1/16$. Multiply the upper bound for $\partial_\tau |p|$ by $x=e^{-\tau}$ and integrate to get
+\[
+ \int_T^R x|p|\,\dd\tau\le 2x(T)|p(T)|+2C_1x(T)[I(R)-I(T)] .
+\]
+Consequently (3) gives a constant independent of $R\ge T$ and all large $T$ such that
+\[
+ |G(R)-G(T)-\ell[I(R)-I(T)]|
+ \le Cx(T)(|p(T)|+I(R)-I(T)).
+\]
+If $I$ is bounded, so is $G$. Otherwise divide by $I(R)$, first send $R$ to infinity at fixed $T$, then let $T$ tend to infinity. This proves the equivalence and the asymptotic formula.
+
+\lead{The remaining freedom in pressure}
+For finite $I(\infty)$ set $b=\sqrt{1+|p|}$. The first differential estimate gives almost everywhere
+\[
+ |\dot b|\le C\big(\N+\sqrt{\N}+xb\big).
+\]
+Since $x$ is integrable, Gr\"onwall bounds $b$ by a constant times $1+\int_T^\tau\sqrt{\N}$. The integral is $o(\sqrt{\tau})$ by Cauchy--Schwarz on a tail with arbitrarily small $\int\N$, proving $|p|=o(\tau)$. If $\sqrt{\N}$ is integrable, $p$ is bounded. Then $x\D+\sqrt{\D\N}\le C(x+\N+\sqrt{\N})$ is integrable. Section 4 gives absolute convergence, and Section 2.1 gives positivity. \hfill$\square$
+
+\lead{From individual stresses to rate bounds}
+When $G_R<\infty$, the preceding estimate gives $E(\tau)=o(\tau)$. Even bounded examples can fail to converge, as \go{wholebulk}{Theorem~5C} shows. We next ask what a rate alone guarantees.
+
+\hd{4.5 Arbitrary rate envelopes}{arbitrary}{4.5\quad THE UNIVERSAL TEST WITH SPIKES AND ZEROS}{When height matters as well as duration}
+Let $f:[0,\infty)\to[0,\infty)$ be finite valued. We impose (13) pointwise for all sufficiently large $\tau$, allowing zeros and arbitrarily high spikes. Define
+\[
+ F(t)=\lim_{\epsilon\downarrow0}\inf_{\substack{s\ge0\\ |s-t|<\epsilon}}f(s),
+ \qquad b(t)=\min\{F(t),1\}.
+\]
+The infimum includes $t$. The function $F$ is lower semicontinuous. A continuous function beneath $f$ lies beneath $F$ at every interior point of the tail. Apply this to $\sqrt{\N}/C$ using (1). Thus (13) is unchanged by replacing $f$ by $F$, even when $f$ is not measurable. All integrals below refer to some tail in $\dd\tau$.
+
+\boxtext{\textbf{Theorem 5B.} Fix $0<a\le1$ and a finite-valued $f\ge0$ as above. In each row the stated test holds if and only if \emph{every} admissible stress in that class satisfying (13) on some tail has a finite positive energy limit. Each integral in the test must be finite on some tail in $\dd\tau$. When the test holds, convergence is absolute before spherical averaging.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Class & Exact condition\\\midrule
+$0<a<1/2$ & $\int b<\infty$\\
+$1/2\le a\le1$ & $\int b<\infty$ and $\int F^2<\infty$\\
+Any rotating spin, restricted to $G_R<\infty$ & $\int b<\infty$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The same equivalences hold after restricting to stresses with $\tr_g T\le0$.}
+
+\lead{Sufficiency}
+Suppose $\int b<\infty$. The set $S=\{F>1\}$ has finite measure and on its complement $\sqrt{\N}\le C b$. If $\int\N<\infty$, then $\int_S\sqrt{\N}<\infty$ by Cauchy--Schwarz. Proposition 5A applies. This covers finite bulk and the second row since $\N\le C^2 F^2$.
+
+For $a<1/2$, (2) and $|T_{03}|\le T_{00}$ give $\dot p-p\ge c_a\D$ on a late tail. Positive pressure at any point there would propagate at least exponentially inward. This contradicts $2p\le\N$ along a sequence with $F\to0$. Hence $P_-=-p\ge0$ on that tail. On $S$ we have $\dot P_-\le P_--c_a\D$. Off $S$, the first estimate in Section 4.4 gives $|\dot P_-|\le C(x+b)(1+P_-)$. Combining the upper bounds, Gr\"onwall gives bounded $P_-$ since $b=1$ on $S$. For fixed late $T$ and any $R>T$,
+\[
+ c_a\int_{[T,R]\cap S}\D\le P_-(T)+\int_{[T,R]\cap S}P_-
+                  +\int_{[T,R]\setminus S}|\dot P_-| .
+\]
+The right side is bounded independently of $R$. On $S$, $\N\le\D$, and elsewhere $\N\le C^2 b$. This proves the missing integrability. Proposition 5A and the estimate on $S$ now give absolute convergence. The argument uses only the measure of $S$, regardless of the heights of the peaks there.
+
+\hd{4.6 Failure mechanisms for arbitrary rates}{ratefail}{4.6\quad PROOF OF THEOREM 5B}{Two ways for the guarantee to fail}
+\lead{A smooth function below a rough bound}
+If $h\ge0$ is lower semicontinuous and has infinite integral on every tail, there is a smooth $0\le v\le h$ with divergent integral. On each unit interval $(n,n+1)$ take a smooth compactly supported minorant with integral at least $\tfrac12\min(1,\int_n^{n+1}h)$. Indeed $\min(k,\inf_s(h(s)+k|t-s|))$ increases to $h(t)$ by lower semicontinuity. Cut off inside the interval, use monotone convergence and then approximate the continuous minorant uniformly within $\epsilon$ by a smooth function. Compose with a smooth lower approximation to $(z-\epsilon)_+$, zero for $z\le\epsilon$. This loses arbitrarily little integral and keeps compact support. Sum over $n$. The capped integrals still have divergent sum, even if infinitely many intervals have infinite integral.
+
+\lead{Infinite duration after truncation}
+If $\int b=\infty$ on every tail, take this minorant for $h=b$ and modify it on $[0,2]$ to equal one on $[0,1]$, using a smooth step. The resulting function $v$ is bounded by one. Use Sections 4.1--4.2 with $v$ in place of $f$. On the ramp $\psi$ has a positive minimum. Later, wherever $v=0$, both $V=\psi^2$ and $\dot g$ vanish. The same estimates give $\rho'+A\ge Z_s\ge0$ and the other six inequalities stay strict. Thus DEC and SEC still hold. The trace stays negative on reducing $d$ since Section~4.1 gives $\tr_g T_s=-2\rho_0+2p_{t0}+4\alpha(J-V)\le-\rho_0/4$ and the perturbation is uniformly $O(|d|)$ there. We have $\N=O(v^2)$ on the tail, finite bulk and distinct positive lower and upper limits. Exact zeros of the envelope preclude imposing strict DEC there.
+
+\lead{Finite duration with infinite squared height}
+It remains to treat $a\ge1/2$ when $\int b<\infty$ but $\int F^2=\infty$ on every tail. Use the minorant for $h=F^2$ supported where $x\le1/4$. For $n<\tau<n+1$ put
+\[
+ \delta_n=e^{-2(n+1)},\qquad
+ \rho=\frac{v(\tau)}{\av{w_{\delta_n}}}w_{\delta_n}(u),\qquad
+ A=0,\qquad C_3=\rho-B ,
+\]
+with $w_\delta$ from Section 3. Set the shear to zero and solve the general equations following (8), written explicitly in Section~4.6.1, with $B(\delta_n)=0$ and extend by zero outside the belt. \go{beltcriterion}{Lemma 5B.1} gives the exact test for DEC and verifies it for these widths. In particular no $\tau$ derivative of $\rho$ enters, so the heights and slopes of $v$ need no uniform bound.
+
+\lead{A rate separating the two spin ranges}
+Take disjoint triangular spikes centered at integers $n\ge2$, with height $n$ and total width $n^{-3}$, and set $f=0$ elsewhere. Their contributions to $\int f$ and $\int f^2$ are $1/(2n^2)$ and $1/(3n)$ respectively. Below half spin every admissible stress under this continuous bound has a finite positive limit. At and above half spin the construction above gives infinite energy even with zero trace. Raising a continuous rate at isolated points leaves its continuous minorants unchanged.
+
+\lead{Why the edge matters}
+On a test sphere with $0<x\le1/4$ and $\delta=x^2$, (16a) gives the threshold
+\[
+ a_{\rm crit}(x)=\sqrt{x^2+\frac{1}{4(1+x)^2}}
+ =\frac{1-x}{2}+\frac32x^2+\frac12x^3+O(x^4).
+\]
+At equality every interior point has strict slack. Each margin varies continuously with spin at fixed $u<\delta$ by the angular integral. A finite interior grid therefore accepts some smaller spins, although an open strip inside the edge fails DEC. The construction keeps $\delta_n$ fixed on each interval.
+
+\hd{4.6.1 Lemma 5B.1}{beltcriterion}{4.6.1\quad PROOF OF THEOREM 5B\quad / \quad ZERO RADIAL PRESSURE}{An exact test at the belt edge}
+We use the general equations of Section~3 with zero radial pressure and no shear. The only possibly nonzero scaled Carter components are $(\rho,B,C_3,j)=\Sigma(T_{00},T_{22},T_{33},T_{03})$ and the symmetric partner of $j$. Set $C_3=\rho-B$ to impose zero trace. At fixed $x>0$ write $u=a^2\cos^2\theta$, $k=a^2-u$, $r=1+x$, $\Sigma=r^2+u$ and $P=\Sigma+k$. Here $\delta$ is a cutoff in $u$.
+
+\boxtext{\textbf{Lemma 5B.1 (belt edge).} Fix $0<a\le1$ and $0<\delta<a^2$. Let $\rho(u)$ be smooth, positive and nonincreasing on $0\le u<\delta$, with flat zero extension at $\delta$. Determine $j,B$ by the conservation equations below with $B(\delta)=0$ and use zero stress outside. On this sphere DEC holds if and only if
+\[
+                 a^2\ \ge\ \delta+\frac14\left(1-x+\frac{\delta}{1+x}\right)^2 . \tag{16a}
+\]
+Even at equality, DEC and SEC are strict wherever the stress is nonzero.}
+
+\lead{Proof}
+Set $\xi=1-x+u/r=\Sigma/r-2x$ and $J=\xi^2/(4k)$. Substitution of $A=\dot A=0$, $C_3=\rho-B$ into the radial equation following (8) gives $0=\rho-2rx\rho/\Sigma+2r\sqrt k\,j/\Sigma$. Inserting this current into the corresponding angular equation yields
+\[
+ j=-\frac{\xi\rho}{2\sqrt k},\qquad B_u=cB-h\rho,\qquad
+ c=\frac P{k\Sigma},\qquad h=\frac1\Sigma+\frac{1+x/r}{2k}-\frac{x^2}{k\Sigma}.
+\]
+The equations extend to $u=0$ by continuity. Since $(1+x/r)\Sigma-2x^2\ge1+3x$, $h>0$. Backward integration gives $B(u)=\int_u^\delta e^{-\int_u^v c}h(v)\rho(v)\,\dd v>0$ inside. The derivative of $4k-\xi^2$ is $-4-2\xi/r<-2$ since $\xi\ge1-x>-r$. Condition (16a) says $J(\delta)\le1$. If it fails, $|j|>\rho$ just inside the edge, contrary to DEC. The edge itself is vacuum.
+
+Conversely, assume (16a). Then $J<1$ inside. For $Z=(1-J)\rho-B$, using $J_u=\xi/(2rk)+J/k$ yields
+\[
+ Z_u-cZ=(1-J)\rho_u-\frac{2r+\Sigma}{4r^2 k}\rho<0 .
+\]
+Multiplication by $\exp(-\int_0^u c)$ and integration to $Z(\delta)=0$ give $Z>0$ inside. Hence $0<B<\rho$ and $\rho(\rho-B)-j^2=\rho Z>0$. To check the boost explicitly, write
+\[
+ q^2=(2\rho-B)^2-4j^2=B^2+4\rho Z>B^2 .
+\]
+Since $2\rho-B>2|j|$, a real $03$ boost diagonalizes that block. Taking $q>0$, the new density is $(B+q)/2$ and the azimuthal pressure is $(q-B)/2$. The density strictly dominates this pressure and the unchanged pressures $0,B$. This proves strict DEC and, by zero trace, strict SEC at each nonzero point. \hfill$\square$
+
+\lead{Completion of Theorem 5B}
+The derivative in $\delta$ on the right of (16a) is $1+\xi(\delta)/(2r)>1/2$. Since $\delta_n\le x^2$ on its interval, the right side of (16a) at $\delta_n$ is at most $x^2+1/(4r^2)\le1/4$ for $x\le1/4$, using $4xr^2\le25/16<2+x$. Each nonzero sphere therefore passes the test. Vacuum spheres give zero by the linear equation. Flatness passes to $B,j$ by the equation, and each piece vanishes near the interval endpoints. The locally finite sum is smooth on $r>1$, conserved, trace free and zero at large radius. Now $p=0$, $\N=v\le F^2$ on the tail and $\int v=\infty$. Thus (13) holds and $E=G\to+\infty$ by Proposition 5A. \hfill$\square$
+
+At $a=1/2$, solving (16a) gives the largest allowed cutoff in $u$ for small $x>0$,
+\[
+ \delta_{\max}=(1+x)\big(\sqrt{9+8x}-3-x\big)
+ =x/3+x^2/27+O(x^3).
+\]
+Monotonicity matters. Keep (16a) and add a positive bump supported in $(\delta/3,2\delta/3)$ to $\rho$. The backward integral makes $B(0)$ arbitrarily large at fixed $\rho(0)$, violating DEC.
+
+\hd{4.7 Matching the entire bulk function}{wholebulk}{4.7\quad A STRONGER NONUNIQUENESS RESULT}{Identical bulk at every cutoff}
+Corollary 5 matches the number $G_R$. At the logarithmic endpoint we can match the entire function $G(x)$ while prescribing the leading oscillation of the energy. Write $s=\log(1+\tau)$ for $\tau\ge0$.
+
+\boxtext{\textbf{Theorem 5C.} Fix $0<a\le1$. There are common data $T(\mathbf l,\mathbf l)$, $T(\mathbf m,\mathbf m)$ on the exterior and a common function $G(x)$ with $0<G_R<\infty$ for which the following holds. For every smooth real $F$ on $[0,\infty)$ with $|F|,|F'|,|F''|\le1$, a smooth axisymmetric admissible stress with these data has
+\[
+ E_F(x)=E_0+c F\big(\log(1+\tau)\big)+o(1),\qquad E_0>c>0,
+\]
+where $E_0,c$ are independent of $F$. All the stresses have strict DEC, strict SEC and negative trace, bounded Carter components near the horizon and $H\asymp x^2/(1+\tau)^2$. The member $F=0$ has absolutely convergent energy.}
+
+The common data are constructed once. In fact, in the scaled variables of Section~4.1 the two pure contractions are $x^2 Z_s/2$ and $2Z_s/x^2$. The mixed contraction $T(\mathbf l,\mathbf m)=A-Z_s$ remains free. Its integral records the pressure change, as $Z_s$ stays fixed.
+
+\lead{The bulk response of one belt}
+Use the seed of Section 4.1 with $f=1$, so $\psi=(1+\tau)^{-1}$. Keep $Z$ fixed. For $0<\delta\le a^2/4$ use $w=w_\delta$ of Section 3 and the pair $A_*,B_*$ of Section 4.2 with this width. In (16) temporarily take amplitude one and arbitrary smooth modulation $g$ vanishing before a late depth. Write the perturbation as
+\[
+ A=gA_*,\quad B=gB_*+\dot g\,C_\delta,\quad
+ \sqrt k\,j=\dot g\left(\frac{\Sigma A_*}{2r}+x C_\delta\right),\qquad
+ (C_\delta)_u-\frac{x^2 C_\delta}{k\Sigma}=\frac{x A_*}{2rk},\quad C_\delta(\delta)=0 .
+\]
+Here $A,B$ denote increments. The density increment is $-A$. In particular, the two terms of $\Delta\dot G=\Delta\dot E+\ell\Delta\dot p$ are determined by
+\[
+ \Delta\dot E=\av{\frac{x(-P A+kB)-(P+x^2)\sqrt{k}\,j}{\Sigma}},
+ \qquad \Delta\dot p=\av{\frac{2r}{\Sigma}(\sqrt{k}\,j-xB)} .
+\]
+With $d_x=1-a^2+2x$, the identity $P+x^2-2\ell r=xd_x$ gives
+\[
+ -\frac{\Delta\dot G}{x}
+ =\av{\frac{PA+(2\ell r-k)B+d_x\sqrt{k}\,j}{\Sigma}}
+ =b_\delta g+c_\delta\dot g ,
+\]
+where the coefficients depend only on $x$ and the fixed belt,
+\[
+ b_\delta=\av{\frac{P A_*+(2\ell r-k)B_*}{\Sigma}},\qquad
+ c_\delta=\frac{d_x}{2r}\av{A_*}+\av{(1+x^2/\Sigma) C_\delta}.
+\]
+The coefficient of $C_\delta$ follows from $2\ell r-k+xd_x=\Sigma+x^2$. These functions extend smoothly to $x=0$ by the fixed-interval integral in (16).
+
+\clearpage
+\hd{4.8 Cancelling the bulk response}{cancel}{4.8\quad PROOF OF THEOREM 5C}{Two widths and one scalar equation}
+Write $W_\delta=\av{w_\delta}$. At $x=0$, $B_*=-I_*$ and $2\ell-k=1+u$. Integrating $I_*$ in the opposite order with spherical measure proportional to $u^{-1/2}\dd u$ gives
+\[
+ b_\delta(0)=\av{\frac{(1+a^2) w_\delta}{1+u}-I_*}
+ =\av{\frac{1+a^2-2u}{1+u}w_\delta}.
+\]
+Hence $b_\delta(0)/W_\delta$ is positive and strictly decreasing in $\delta$. Indeed, under $u=\delta v$ the normalized weight is independent of $\delta$ and the fraction decreases for each $v>0$. Take $\delta_1=a^2/16$, $\delta_2=a^2/4$ and abbreviate subscripts by $i$. Also $c_i(0)=(1-a^2)W_i/2$. At $a=1$ the first nonzero term follows directly from the angular integral,
+\[
+ \lim_{x\downarrow0}\frac{c_i(x)}x
+ =W_i-\frac12\av{\int_u^{\delta_i}\frac{w_i(v)}{1-v}\,\dd v}
+ \ge W_i\left(1-\frac{\delta_i}{2(1-\delta_i)}\right)>0 ,
+\]
+since $w_i(v)\le w_i(u)$ for $v\ge u$, so the inner integral is bounded by $\delta_i w_i(u)/(1-\delta_i)$ on the belt and taken to be zero outside. Hence $b_i,c_i>0$ for small $x>0$, including at extremal Kerr.
+
+\lead{Exact cancellation}
+Choose $T$ late, set $g_1=\chi(\tau-T)F(s)$ and solve from $g_2(T)=0$,
+\[
+ \dot g_2=k_2(Y-g_2),\qquad k_2=b_2/c_2,\qquad
+ Y=-(b_1g_1+c_1\dot g_1)/b_2 .
+\]
+Extend by zero to the left. Flatness gives smooth matching. The sum of the two bulk responses vanishes identically, and the initial data are unchanged, so $G$ agrees at every cutoff.
+
+Fix $T$ first so that $k_2\ge k_*>0$, $k_2-\dot k_2/k_2\ge k_2/2$ and $\psi\le k_*/4$ for $\tau\ge T$. This is possible since $k_2$ tends to a positive constant or is $x^{-1}$ times a smooth positive factor. Now $Y$ is bounded and $|\dot Y|\le C_T\psi$ uniformly in $F$ by the two derivative bounds. The ramp constant may depend on $T$. For $v=\dot g_2$,
+\[
+ \dot v+(k_2-\dot k_2/k_2)v=k_2\dot Y.
+\]
+Since $v(T)=0$ and $|\dot\psi|/\psi=\psi$, the barriers $\pm C\psi$ trap $v$ for $C\ge4C_T$. Thus $g_2=Y+O(\psi)$ is bounded and $\dot g_2=O(\psi)$.
+
+More explicitly, $c_1/b_2$ is bounded and $b_1/b_2=b_1(0)/b_2(0)+O(x)$. On the tail $\dot g_1=O(\psi)$, whence
+\[
+ g_2=-\frac{b_1(0)}{b_2(0)}F(s)+O(\psi+x).
+\]
+Multiplication by the respective pressure integrals $W_i+O(x)$ now gives the leading pressure change. With $F=0$ both modulations vanish by uniqueness of the initial value problem. The remaining seed has $j_s=0$ and bounded Carter components on the collar, so its energy density is absolutely integrable by the coframe formula of Section~4.
+
+\lead{Preserving the energy inequalities}
+Finally choose one small signed amplitude $d$ for both perturbations, independently of $F$. Their entries are $O(|d|)$ and the total current is $O(|d|\psi)$. The boost loss is $O(d^2\psi^2)$, absorbed by $2Z_s$ as in Section 4.2. The other strict inequalities persist by the uniform seed margins. Indeed $\tr_g T_s\le-\rho_0/2+4\alpha J\le-\rho_0/4$ on the collar. Both null contractions agree by Section 4.3. The pressure change is
+\[
+ d\left(W_1-W_2 b_1(0)/b_2(0)\right)F(s)+o(1).
+\]
+Here $E_0$ is the seed limit. The coefficient in parentheses is nonzero. Choose the sign and size of $d$ so that multiplication by $-\ell$ gives $0<c<E_0$. The common tail flux follows from $Z_s=\alpha\Sigma/(1+\tau)^2$ and the first pure contraction above. This proves the claim. \hfill$\square$
+
+\hd{5. Ingoing integrability}{regular}{5\quad REGULAR INGOING DATA}{A sufficient condition in a regular frame}
+
+Return to the rotating extremal exterior of Section~1.1, so $\Delta=x^2$ and $r=1+x$. The following condition makes the distinction between the Carter frame and a regular ingoing frame explicit.
+
+\boxtext{\textbf{Proposition 6.} Let $h$ be a smooth stationary positive-definite auxiliary metric in an ingoing chart, regular at the axis and through the future horizon. If $M_T(r)=\av{|T|_h}$ is integrable in $\dd r$ on an inner collar, the ordinary Killing energy converges absolutely before angular averaging and $E(0^+)\ge G_R>0$. No symmetry of the stress about the rotation axis is required.}
+
+\lead{The signed identity and its limitation}
+For $\xi=\partial_t$ the argument of Section 2 gives $\av{\Sigma T^r{}_\xi}=\av{\Sigma T^r{}_{\partial_\phi}}=0$ on each sphere. A time shift $t'=t+F(r)$ adds $F'T^r{}_\xi$ to $T^t{}_\xi$. The signed charges on spacelike slices therefore agree on each finite radial annulus. In particular $t'=v-r$ gives a regular penetrating slice since $|\nabla t'|_g^2=-1-(2r-Q^2)/\Sigma$. Absolute convergence needs a further estimate.
+
+\lead{Absolute convergence}
+In ingoing coordinates write $m=\mathbf m$, $l=\mathbf l$ with $m=\partial_r|_{v,\theta,\tilde\phi}$ and $l=P\partial_v+a\partial_{\tilde\phi}+\Delta m/2$. In the Carter frame $m=\sqrt{\Sigma/\Delta}(e_1-e_0)$ and $l=\sqrt{\Delta\Sigma}(e_0+e_1)/2$. Write $\D=\av{\Sigma T_{00}}$, $p=\av{\Sigma T_{11}}$ and $\N=\D+p$. Zero flux gives $\av{\Sigma T_{01}}=0$, hence
+\[
+ \N=\Delta\av{T(m,m)}\le C\Delta M_T,\qquad
+ \D=\tfrac12\N-\av{T(l,m)}\le C M_T .
+\]
+Smoothness and stationarity bound both vectors uniformly on the collar in $h$. The two null tests in (14) yield
+\[
+ \av{\Sigma|T_{03}|}\le\sqrt{2\D\N}\le C\sqrt\Delta M_T .
+\]
+In the Killing density $-\Sigma T^t{}_t=P T_{00}+a^2\sin^2\theta\,T_{33}
+-a\sin\theta(P+\Delta)T_{03}/\sqrt\Delta$, DEC gives $|T_{33}|\le T_{00}$. Consequently $\av{|\Sigma T^t{}_t|}\le C M_T$ on the collar. The outer integral converges by the stated decay.
+
+\lead{Sign}
+Section~2 gives $G_R>0$. Integrability gives a sequence $x_i\downarrow0$ with $x_i M_T(1+x_i)\to0$, since a positive lower bound would force logarithmic divergence. On that sequence $p^+\le\N/2\to0$ by the preceding estimate. Taking limits along the sequence in $E=G-\ell p\ge G-\ell p^+$ gives $E(0^+)\ge G_R>0$. \hfill$\square$
+
+\lead{Consequence for the examples}
+Every failure of finite positive convergence requires a divergent collar integral in any such regular norm. The statement concerns the stress measured in a regular ingoing frame. Bounded components in the Carter frame alone do not suffice.
+
+\lead{Scope of the examples}
+Regular fields on extremal Kerr admit near-horizon restrictions of the kind studied in \cite{gls}. Theorem~5C uses the freedom allowed by the open exterior. In its family the pure ingoing contraction is common to all members and fails the integrability test of Section~4.3. The two members therefore fall outside Proposition~6, including the one with convergent energy. In Theorem~3 each shell lies away from the horizon, while their sum is only locally finite on the open exterior.
+
+Separate conservation excludes an uncompensated electromagnetic force density. The constructions establish sharpness in the indicated class of tensors. Whether a specified matter equation realizes such a family is a separate question.
+
+\hd{Appendix A. Uniform shell estimates}{uniform}{APPENDIX A\quad /\quad THEOREM 3}{Uniform constants for individual shells}
+The choices in Section~3.3 admit a common upper limit on the shell radius throughout $1/2\le a\le1$. The normalization by $W$ fixes the integrated pressure independently of angular width.
+
+\lead{One sufficient shell size for all these spins}
+Take $0<X\le1/200$, $\delta=X^2$. In (11), $0\le A\le\rho/2$ and $D_1=\dot A-A-\rho=D[b-(1+m)c]$, hence $|D_1|\le3\rho/2$. Put $k_*=1/4-1/200^2$. Since $0\le x^2(A+2\rho)\le P\rho$ and $P=\Sigma+k$, Section 3 gives
+\[
+ |F|\le\left(1+\frac{2+3X}{4k_*}\right)\rho\le3.02\rho,\qquad |B|\le3.02 X^2\rho .
+\]
+The first two vertices in Section 3.2 have norms below $3/4$. The third vertex has deficit at least $0.74x$ for every $a\ge1/2$. Thus $\sqrt{A^2+j_0^2}\le(1-0.74Xe^{-3})\rho$. Exactly,
+\[
+ j-j_0=(a/\sqrt k-1)j_0+uD_1/(2r\sqrt k)+xB/(2\sqrt k).
+\]
+Here $1/(2\sqrt k)\le1.001$ and $a/\sqrt k-1\le2.001u$ by differentiating $(1-u/a^2)^{-1/2}$. Therefore $|j-j_0|\le3.52 X^2\rho$. The combined error $6.54 X^2\rho$ is smaller than $0.74Xe^{-3}\rho$ for $\rho>0$, since $e^3<21$. This proves (7) on the entire shell.
+
+\lead{Signs with explicit constants}
+In (3) the absolute remainder is at most $5x\D$. The absolute diagonal coefficients remaining after subtracting $L$ from the first two sum to $1+2n\le3$, and $2|Z_0|\le1+2X$. On a shell $\D\le\N$ and $5X/\ell\le1/25$. Before closing, $I=\int_0^2 e^{4s}\chi\,\dd s\ge(e^8-e^4)/4>e^8/5$ and $\int_0^2\D\,\dd s=M_0(e^8-2I)$. Consequently
+\[
+ E_X(2)\le-\ell M_0(I-e^8/25)\le-e^8 M_0/10,\qquad E_X(3)\ge e^8 M_0/4 .
+\]
+The second estimate uses $\dot G\ge(24/25)\ell\N$ on $1\le s\le2$ and monotonicity thereafter.
+
+\lead{Dependence on spin}
+The resulting constants $X_*=1/200$, $c_1=e^8/10$ and $c_2=e^8/4$ work throughout the recursion in Section 3.3. They are independent of $M_0$. For the branch $m=2/(2a-1)$ of (11), the best constant in $\sup H\le C_a M_0X^2$ grows as $(2a-1)^{-1}$ as $a\downarrow1/2$. To see the lower estimate, evaluate $4H=M_0x^2e^{4s}(3b+o+mc)$ at any fixed point of the closing ramp where $c>0$. Boundedness of $b,o,c$ gives the matching upper estimate.
+
+\clearpage
+\hd{Methods and disclosures}{methods}{RESEARCH RECORD}{Methods and disclosures}
+\textbf{Proofs and data.} The arguments are analytical. No observational data enter the proofs. The replication materials consist of Lean source files, theorem inventories and verification logs. They identify the hypotheses and dependencies of each formal result.
+
+\textbf{Formal verification.} We rechecked the earlier collar project with Lean 4.37.1 and Mathlib v4.37.1. The new formalization derives the vanishing of the two integrated currents from their coordinate divergence equations, periodicity, polar bounds and decay. With the Carter identifications this gives the outgoing-flux identity of Section~G.6. The supplement also verifies the square-root estimate in Lemma~G8 and the transfer of the collar criteria in Corollary~G9 under their stated regularity hypotheses.
+
+For Theorem~5C, the checked steps include the angular response, exact cancellation at every cutoff and the energy asymptotic under explicit moment, coefficient and balance assumptions. The construction of a global admissible family satisfying all these assumptions relies on the written proof in Sections~4.1--4.8. The formalization covers selected results of this article.
+
+The Lean kernel replayed the two projects. A separate type checker, nanoda 0.4.31, checked exports of 369 named results in the original project and 130 in the extension, together with their dependencies. The axiom audit found only \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\textbf{Related work by the author.} Section~2 shares arguments with \emph{Positive Killing energy for stationary matter on Kerr--Newman exteriors} (in preparation). The collar and exterior results also form part of a longer research manuscript by the author, \emph{Killing energy at extremal horizons: flux thresholds and scalar fields}.
+
+\textbf{Use of artificial intelligence.} Claude prepared the original collar manuscript and Lean project and developed several constructions. ChatGPT proposed extensions of the sign and critical-coupling arguments and drafted the frame comparison. Claude's edge test motivated Lemma~5B.1. OpenAI models assisted with proofs, checks, literature review, integration and drafting, including Proposition~5A and Theorems~5B--5C. OpenAI Codex generated the additional Lean proofs and ran the verification checks. Gemini, Grok and ChatGPT contributed suggestions and reviews of earlier versions. These reviews used material from the drafting process.
+
+\par\bigskip\pdfbookmark[0]{References}{refs}\label{N:refs}
+\begingroup\renewcommand{\refname}{\sffamily\color{navy}\Large References}
+\fontsize{10.45}{12.35}\selectfont
+
+\begin{thebibliography}{99}
+\setlength{\itemsep}{3.6pt}\setlength{\parskip}{0pt}
+\bibitem{lee} M.-H. Lee and J. K. Kim, The entropy of a quantum field in a charged Kerr black hole, \emph{Phys. Lett. A} \textbf{212}, 323--331 (1996). \arx{hep-th/9602129}.
+\bibitem{lee2} M.-H. Lee and J. K. Kim, Entropy of a quantum field in rotating black holes, \emph{Phys. Rev. D} \textbf{54}, 3904--3914 (1996). \arx{hep-th/9603055}.
+\bibitem{amsel} A. J. Amsel, G. T. Horowitz, D. Marolf and M. M. Roberts, No dynamics in the extremal Kerr throat, \emph{JHEP} \textbf{09}, 044 (2009). \arx{0906.2376}.
+\bibitem{khoo} F. S. Khoo and Y. C. Ong, Lux in obscuro: Photon orbits of extremal black holes revisited, \emph{Class. Quantum Grav.} \textbf{33}, 235002 (2016). \arx{1605.05774v3}. Corrigendum, \emph{Class. Quantum Grav.} \textbf{34}, 219501 (2017). \href{https://doi.org/10.1088/1361-6382/aa8706}{doi:10.1088/1361-6382/aa8706}.
+\bibitem{ow} A. C. Ottewill and E. Winstanley, The renormalized stress tensor in Kerr space-time: General results, \emph{Phys. Rev. D} \textbf{62}, 084018 (2000). \arx{gr-qc/0004022}.
+\bibitem{owthermal} A. C. Ottewill and E. Winstanley, Divergence of a quantum thermal state on Kerr space-time, \arx{gr-qc/0005108}.
+\bibitem{pw} K. Prabhu and R. M. Wald, Stability of stationary-axisymmetric black holes in vacuum general relativity to axisymmetric electromagnetic perturbations, \emph{Class. Quantum Grav.} \textbf{35}, 015009 (2018). \arx{1708.03248}.
+\bibitem{mg} V. Moncrief and N. Gudapati, A positive-definite energy functional for the axisymmetric perturbations of Kerr--Newman black holes, \emph{Celebratio Mathematica}, Yvonne Choquet-Bruhat volume (2023). \arx{2105.12632}.
+\bibitem{gudapati} N. Gudapati, Energy extraction, or lack thereof, \arx{2112.06056}.
+\bibitem{cgpw} M. Cveti\v{c}, G. W. Gibbons, C. N. Pope and B. F. Whiting, Positive energy functional for massless scalars in rotating black hole backgrounds of maximal ungauged supergravity, \arx{1912.08988}.
+\bibitem{fgw} A. J. Fang, E. Giorgi and J. Wan, Wave decay and horizon instability on strongly charged extremal Kerr--Newman black holes, \arx{2606.29956v1}.
+\bibitem{klr} H. K. Kunduri, J. Lucietti and H. S. Reall, Near-horizon symmetries of extremal black holes, \arx{0705.4214}.
+\bibitem{kl} H. K. Kunduri and J. Lucietti, Classification of near-horizon geometries of extremal black holes, \emph{Living Rev. Relativ.} \textbf{16}, 8 (2013). \href{https://doi.org/10.12942/lrr-2013-8}{doi:10.12942/lrr-2013-8}.
+\bibitem{lasota} J.-P. Lasota, E. Gourgoulhon, M. Abramowicz, A. Tchekhovskoy and R. Narayan, Extracting black-hole rotational energy: The generalized Penrose process, \emph{Phys. Rev. D} \textbf{89}, 024041 (2014). \arx{1310.7499}.
+\bibitem{aretakis} S. Aretakis, Horizon instability of extremal black holes, \emph{Adv. Theor. Math. Phys.} \textbf{19}, 507--530 (2015). \href{https://doi.org/10.4310/ATMP.2015.v19.n3.a1}{doi:10.4310/ATMP.2015.v19.n3.a1}.
+\bibitem{piso} D. Grumiller and A.-M. Piso, Exact relativistic viscous fluid solutions in near horizon extremal Kerr background, \arx{0909.2041}.
+\bibitem{vargas} H. Vargas--Rodr\'iguez, H. C. Rosu, M. G. Medina--Guevara, A. Gallegos and M. A. Mu\~niz--Torres, Vanishing Poynting observers and electromagnetic field classification in Kerr and Kerr--Newman spacetimes, \emph{Adv. High Energy Phys.} \textbf{2022}, 1066886 (2022). \href{https://doi.org/10.1155/2022/1066886}{doi:10.1155/2022/1066886}.
+\bibitem{nqs} D. N\'u\~nez, H. Quevedo and D. Sudarsky, Black holes have no short hair, \emph{Phys. Rev. Lett.} \textbf{76}, 571--574 (1996). \arx{gr-qc/9601020}.
+\bibitem{hodnull} S. Hod, Hairy black holes and null circular geodesics, \arx{1112.3286}.
+\bibitem{gs} R. Ghosh and C. Singha, Can rotating black holes have short hairs? \emph{Phys. Rev. D} \textbf{111}, 044008 (2025). \arx{2501.08767}.
+\bibitem{virial} C. A. R. Herdeiro, J. M. S. Oliveira, A. M. Pombo and E. Radu, Deconstructing scaling virial identities in General Relativity: spherical symmetry and beyond, \arx{2206.02813}.
+\bibitem{gls} S. E. Gralla, A. Lupsasca and A. Strominger, Near-horizon Kerr magnetosphere, \emph{Phys. Rev. D} \textbf{93}, 104041 (2016). \arx{1602.01833}.
+\end{thebibliography}
+\endgroup
+\end{document}
