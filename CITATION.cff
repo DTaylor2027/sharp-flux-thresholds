@@ -2,6 +2,7 @@ cff-version: 1.2.0
 message: "Cite the versioned preprint. Cite the companion replication dataset separately."
 title: "Sharp flux thresholds for cutoff Killing energy at extremal horizons"
 version: "v1"
+license: "CC-BY-4.0"
 url: "https://github.com/DTaylor2027/sharp-flux-thresholds/releases/tag/v1"
 authors:
   - family-names: Taylor
@@ -15,5 +16,6 @@ preferred-citation:
       given-names: Dylan
       orcid: "https://orcid.org/0009-0002-2407-2482"
   version: "v1"
+  license: "CC-BY-4.0"
   notes: "Preprint. Manuscript dated 31 December 2026."
   url: "https://github.com/DTaylor2027/sharp-flux-thresholds/releases/tag/v1"

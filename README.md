@@ -20,6 +20,10 @@ Cite the versioned GitHub release tagged `v1`. The attached PDF and the tracked 
 
 The companion inventory contains 369 named results in the earlier Lean project and 130 in its extension. The extension treats the flux comparison under explicit coordinate assumptions and the cancellation and asymptotic steps of Theorem 5C. Establishing the global exterior family still relies on the written proof. The full inventory includes background results beyond this paper.
 
+## License
+
+Dylan Taylor licenses the article, original figure, LaTeX source and documentation under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The build script is distributed under the [MIT License](LICENSE). Third-party materials retain their own terms. See [LICENSE](LICENSE) for the scope of each license.
+
 ## Rebuild the PDF
 
 Use Bash and a TeX distribution with pdfLaTeX, Latin Modern, TikZ, AMS packages, mathtools, microtype, hyperref, geometry, fancyhdr and booktabs. The release build used TeX Live 2026. The figure, proofs and bibliography are in `source/main.tex`.
