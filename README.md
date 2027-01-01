@@ -2,23 +2,31 @@
 
 **Dylan Taylor** · Independent researcher · [ORCID 0009-0002-2407-2482](https://orcid.org/0009-0002-2407-2482)
 
-[Read the preprint](Sharp-flux-thresholds-v1.pdf) · [LaTeX source](source/main.tex) · [Release v1](https://github.com/DTaylor2027/sharp-flux-thresholds/releases/tag/v1)
+[Read the preprint](Sharp-flux-thresholds-v2.pdf) · [LaTeX source](source/main.tex) · [Release v2](https://github.com/DTaylor2027/sharp-flux-thresholds/releases/tag/v2)
 
 ## What can radial measurements determine?
 
 Two stationary stresses on the same extremal Kerr–Newman exterior can have identical contractions along both radial null directions and identical pressure-corrected energy at every cutoff. For one stress the energy integral converges absolutely. For the other, the energy oscillates between two distinct positive limiting values. Theorem 5C gives the construction.
 
+**Horizon regularity.** Both stresses are smooth on the open exterior. Every member of this family, including the absolutely convergent example, fails the regular ingoing integrability condition of Proposition 6.
+
 Section G.6 relates the outgoing flux to the integrated Carter expression and bounds the change to the slice-normal frame. The estimates distinguish conditions that force convergence for an entire class of stresses from information about a single stress.
 
-## Reading and citing v1
+## Reading and citing v2
 
-Taylor, Dylan. *Sharp flux thresholds for cutoff Killing energy at extremal horizons*. Preprint, version 1. Manuscript dated 31 December 2026.
+Taylor, Dylan. *Sharp flux thresholds for cutoff Killing energy at extremal horizons*. Preprint, version 2, 1 January 2027. [Versioned release](https://github.com/DTaylor2027/sharp-flux-thresholds/releases/tag/v2) · [Citation metadata](CITATION.cff) · [Checksums](SHA256SUMS)
 
-Cite the versioned GitHub release tagged `v1`. The attached PDF and the tracked PDF in this tag have identical filenames. Cite the companion data separately using the Harvard Dataverse citation for *Replication data for “Sharp flux thresholds for cutoff Killing energy at extremal horizons”*. The article describes related manuscripts and AI assistance on page 32.
+The new notation guide on page 4 distinguishes the two frames. Sections G.6, 2 and 4.8 give additional derivations. Pages 30–32 state and prove the horizon qualification for Theorem 5C. Pages 35–36 describe the verification, its limits and the use of AI. The results and their hypotheses are unchanged.
 
-## Verification materials
+The [original v1 release](https://github.com/DTaylor2027/sharp-flux-thresholds/releases/tag/v1) and its [source tree](https://github.com/DTaylor2027/sharp-flux-thresholds/tree/959d27871fe60ed01aa7adb1dec8c5d7d32bec6d) remain available. The build script in this version produces v2.
 
-The companion inventory contains 369 named results in the earlier Lean project and 130 in its extension. The extension treats the flux comparison under explicit coordinate assumptions and the cancellation and asymptotic steps of Theorem 5C. Establishing the global exterior family still relies on the written proof. The full inventory includes background results beyond this paper.
+## Lean verification supplement
+
+[Repository](https://github.com/DTaylor2027/sharp-flux-thresholds-lean) · [Supplement v1](https://github.com/DTaylor2027/sharp-flux-thresholds-lean/releases/tag/v1) · [Pinned sources](https://github.com/DTaylor2027/sharp-flux-thresholds-lean/tree/f2475df124595e8e472093c357ce126bf6e895ac) · [Artifact checksums](https://github.com/DTaylor2027/sharp-flux-thresholds-lean/releases/download/v1/ARTIFACTS.sha256)
+
+The supplement is versioned separately from the paper. Its commit is `f2475df124595e8e472093c357ce126bf6e895ac`. The same partial formalization applies to both preprint versions. No DOI has been assigned to the supplement.
+
+A fresh run with Lean 4.37.1, Mathlib v4.37.1 and nanoda 0.4.31 reproduced the inventory of 499 named results across 71 replayed modules and both nanoda reports. The count includes auxiliary results. The coordinate hypotheses for the integrated currents in G.6 and the coefficient and balance assumptions for Theorem 5C are explicit in the [formal statements](https://github.com/DTaylor2027/sharp-flux-thresholds-lean/blob/f2475df124595e8e472093c357ce126bf6e895ac/receipts/statements.txt). The global realization of the family and its horizon behavior rely on the written proof.
 
 ## License
 

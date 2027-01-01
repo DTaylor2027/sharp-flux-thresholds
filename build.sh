@@ -20,6 +20,6 @@ cp source/main.tex "$tempdir/"
         exit 1
     fi
 )
-cp "$tempdir/main.pdf" "build/Sharp-flux-thresholds-v1.pdf"
+cp "$tempdir/main.pdf" "build/Sharp-flux-thresholds-v2.pdf"
 rm -rf "$tempdir"
-echo "Built build/Sharp-flux-thresholds-v1.pdf"
+echo "Built build/Sharp-flux-thresholds-v2.pdf"

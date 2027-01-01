@@ -1,9 +1,10 @@
 cff-version: 1.2.0
-message: "Cite the versioned preprint. Cite the companion replication dataset separately."
+message: "Cite the versioned preprint. Cite the companion Lean supplement separately."
 title: "Sharp flux thresholds for cutoff Killing energy at extremal horizons"
-version: "v1"
+version: "v2"
+date-released: 2027-01-01
 license: "CC-BY-4.0"
-url: "https://github.com/DTaylor2027/sharp-flux-thresholds/releases/tag/v1"
+url: "https://github.com/DTaylor2027/sharp-flux-thresholds/releases/tag/v2"
 authors:
   - family-names: Taylor
     given-names: Dylan
@@ -15,7 +16,7 @@ preferred-citation:
     - family-names: Taylor
       given-names: Dylan
       orcid: "https://orcid.org/0009-0002-2407-2482"
-  version: "v1"
+  version: "v2"
   license: "CC-BY-4.0"
-  notes: "Preprint. Manuscript dated 31 December 2026."
-  url: "https://github.com/DTaylor2027/sharp-flux-thresholds/releases/tag/v1"
+  notes: "Preprint. Manuscript dated 1 January 2027."
+  url: "https://github.com/DTaylor2027/sharp-flux-thresholds/releases/tag/v2"
